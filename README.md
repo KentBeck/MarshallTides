@@ -20,14 +20,14 @@ python3 -m http.server 8000
 then open http://localhost:8000. Add `?sample` to the address to see the
 embedded sample data instead of live data.
 
-Push to `main` to update https://kentbeck.com/tides/. The workflow in
-`.github/workflows/pages.yml` runs the tests, builds the standalone page,
-and copies it to `tides/index.html` on `main` in `KentBeck/KentBeck.com`.
-That repository's GitHub Pages deployment publishes the update. The workflow
-can also be run manually; it skips the website commit if the page is unchanged.
-
-The `WEBSITE_PUBLISH_TOKEN` Actions secret must have access to
-`KentBeck/KentBeck.com` with repository contents read/write permission.
+Web changes pushed to `main` are tested and built by
+`.github/workflows/pages.yml`, which copies the bundled page to
+`KentBeck.com/tides/index.html` for publication at https://kentbeck.com/tides.
+Apple-only changes do not trigger this workflow. It can also be run manually
+from the Actions tab. The `WEBSITE_PUBLISH_TOKEN` repository secret must
+contain a token with Contents read/write access to `KentBeck.com`; renew it
+before it expires. The Claude artifact preview can't reach the internet, so
+it always shows the sample.
 
 The page re-renders every minute from its cached data and refetches the
 tides and forecast every hour (or on return to a background tab once the

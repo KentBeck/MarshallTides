@@ -1,13 +1,20 @@
-name: Publish to kentbeck.com
+name: Publish tides to kentbeck.com
 on:
   push:
     branches: [main]
+    paths:
+      - .github/workflows/pages.yml
+      - build.mjs
+      - index.html
+      - style.css
+      - src/**
+      - test/**
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: publish-website
-  cancel-in-progress: false
+  group: publish-tides
+  cancel-in-progress: true
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -17,31 +24,28 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
-      - name: Test
-        run: node --test test/*.test.mjs
-      - name: Build standalone page
-        run: node build.mjs
-      - name: Check out website
-        uses: actions/checkout@v4
-        with:
-          repository: KentBeck/KentBeck.com
-          ref: main
-          token: ${{ secrets.WEBSITE_PUBLISH_TOKEN }}
-          path: website
-      - name: Update tides page
-        working-directory: website
+          node-version: 22
+      - run: node --test test/*.test.mjs
+      - run: node build.mjs
+      - name: Publish the built page
         env:
+          GH_TOKEN: ${{ secrets.WEBSITE_PUBLISH_TOKEN }}
           SOURCE_SHA: ${{ github.sha }}
         run: |
-          mkdir -p tides
-          cp ../dist/marshall-tides.html tides/index.html
-          git add tides/index.html
-          if git diff --cached --quiet; then
-            echo "Tides page is already up to date."
-            exit 0
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::Set the WEBSITE_PUBLISH_TOKEN repository secret."
+            exit 1
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update tides from MarshallTides ${SOURCE_SHA}"
-          git push origin HEAD:main
+          path="repos/KentBeck/KentBeck.com/contents/tides/index.html"
+          current_sha=$(gh api "$path?ref=main" --jq .sha)
+          built_sha=$(git hash-object dist/marshall-tides.html)
+          if [ "$current_sha" = "$built_sha" ]; then
+            echo "The published page is already up to date."
+          else
+            jq -n \
+              --arg message "Update tides from MarshallTides ${SOURCE_SHA}" \
+              --arg sha "$current_sha" \
+              --rawfile content dist/marshall-tides.html \
+              '{message: $message, sha: $sha, branch: "main", content: ($content | @base64)}' |
+              gh api --method PUT "$path" --input - --silent
+          fi

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parsePredictions, heightAt, tideNow, curve, predictionsUrl } from '../src/tides.js';
+import { STATION, parsePredictions, heightAt, tideNow, curve, predictionsUrl } from '../src/tides.js';
 import { SAMPLE } from '../src/sample-data.js';
 import { fromWall, parseWall, startOfDay, fmtTime, fmtDay, tzOffsetMs, HOUR } from '../src/time.js';
 import { parseForecast, compass, describeCode } from '../src/weather.js';
@@ -39,7 +39,7 @@ test('curve spans the window inclusively', () => {
 
 test('NOAA url asks for GMT hi/lo predictions', () => {
   const u = predictionsUrl(new Date('2026-09-12T18:00Z'), new Date('2026-09-15T18:00Z'));
-  assert.match(u, /station=9415625/);
+  assert.equal(new URL(u).searchParams.get('station'), STATION.id);
   assert.match(u, /begin_date=20260912/);
   assert.match(u, /end_date=20260915/);
   assert.match(u, /time_zone=gmt/);

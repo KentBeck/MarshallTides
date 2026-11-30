@@ -61,6 +61,7 @@ JavaScript form on the web page and the Swift tests mirror those checks.
 ## Data
 
 Identical to the web page: NOAA CO-OPS hi/lo predictions for subordinate
-station 9415625 with cosine interpolation between extremes, Open-Meteo for
+station configured in [`Station.id`](Shared/Station.swift), with cosine
+interpolation between extremes, Open-Meteo for
 weather, sun and moon computed on device. If neither service can be
 reached and nothing is cached, a labeled sample keeps the widgets drawing.

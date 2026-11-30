@@ -1,6 +1,6 @@
 import Foundation
 
-/// The one place the app knows about: NOAA subordinate station 9415625,
+/// The one place the app knows about: NOAA subordinate station,
 /// Marshall, Tomales Bay. Times are always Pacific.
 enum Station {
     static let id = "9415625"

@@ -42,7 +42,7 @@ final class TidesTests: XCTestCase {
     func testPredictionsURL() {
         let u = NOAA.predictionsURL(begin: ISO8601DateFormatter().date(from: "2026-09-12T18:00:00Z")!,
                                     end: ISO8601DateFormatter().date(from: "2026-09-15T18:00:00Z")!).absoluteString
-        XCTAssert(u.contains("station=9415625"))
+        XCTAssert(u.contains("station=\(Station.id)"))
         XCTAssert(u.contains("begin_date=20260912"))
         XCTAssert(u.contains("end_date=20260915"))
         XCTAssert(u.contains("time_zone=gmt"))

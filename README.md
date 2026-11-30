@@ -37,8 +37,8 @@ node --test test/*.test.mjs
 
 ## Data
 
-- **Tides** — NOAA CO-OPS predictions for station 9415625, Marshall, Tomales
-  Bay. It is a subordinate station, so NOAA publishes only highs and lows;
+- **Tides** — NOAA CO-OPS predictions for the station configured in
+  [`STATION` in src/tides.js](src/tides.js). It is a subordinate station, so NOAA publishes only highs and lows;
   the curve between them is a cosine, the same approximation the printed
   tables assume. Heights are feet above MLLW.
 - **Weather** — Open-Meteo hourly forecast for the station coordinates. No

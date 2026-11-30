@@ -164,6 +164,7 @@ function everyMinute(fn) {
 }
 
 async function main() {
+  for (const el of document.querySelectorAll('[data-station-id]')) el.textContent = STATION.id;
   await refreshData();
   renderAll();
 

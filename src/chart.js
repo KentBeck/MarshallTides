@@ -3,7 +3,7 @@
 
 import { fmtHour, fmtHourShort, fmtTime, fmtTimeShort, fmtWeekday, fmtDay, startOfDay, localParts, HOUR } from './time.js';
 import { moonIllumination } from './astro.js';
-import { heightAt } from './tides.js';
+import { heightAt, STATION } from './tides.js';
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const fmtFt = h => (Math.round(h * 10) / 10).toFixed(1);
@@ -23,10 +23,9 @@ export function renderTideChart(container, win, opts = {}) {
     : { top: rail ? 32 : 16, right: 16, bottom: axes ? 30 : 12, left: axes ? 40 : 12 };
   const pw = width - m.left - m.right, ph = height - m.top - m.bottom;
 
-  const heights = win.curve.map(p => p.height);
-  const lo = Math.min(...heights), hi = Math.max(...heights);
-  const yMin = Math.floor(lo - (compact ? 0.4 : 0.8));
-  const yMax = Math.ceil(hi + (compact ? 0.8 : 1.2));
+  // Keep the same scale across days and widget sizes, with room for labels.
+  const yMin = Math.floor(STATION.predictedLow - 0.8);
+  const yMax = Math.ceil(STATION.predictedHigh + 1.2);
   const x = t => m.left + (t - win.start) / (win.end - win.start) * pw;
   const y = h => m.top + (yMax - h) / (yMax - yMin) * ph;
   const bottom = m.top + ph;

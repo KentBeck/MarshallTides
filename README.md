@@ -51,6 +51,21 @@ node --test test/*.test.mjs
   SunCalc algorithms). Accurate to a few minutes; swap in a higher-precision
   ephemeris if that ever matters.
 
+The tide charts use a fixed −3 to 8 ft vertical scale, including label padding.
+NOAA does not publish observed record highs/lows or HAT/LAT for Marshall.
+The reference range is the minimum (−2.050 ft, June 4, 2008) and maximum
+(6.641 ft, December 5, 2025 and December 24, 2026) of NOAA hi/lo predictions
+for 2008–2026, in feet above MLLW. These are predicted extremes over that
+19-year span, not all-time observed records. Values live in `STATION` and
+Apple's `Station` alongside the station ID.
+
+To reproduce the reference range, request each year from the
+[NOAA predictions API](https://api.tidesandcurrents.noaa.gov/api/prod/)
+with `product=predictions`, `station` set to the configured station ID, `datum=MLLW`, `units=english`,
+`time_zone=gmt`, `interval=hilo`, `format=json`, and each year's January 1
+through December 31 as `begin_date`/`end_date`; take the minimum and maximum
+of all returned `v` values. Dates above are UTC.
+
 All times are shown in Pacific time regardless of where the page is viewed.
 
 ## Layout

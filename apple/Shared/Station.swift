@@ -8,6 +8,9 @@ enum Station {
     static let shortName = "Marshall"
     static let latitude = 38.1616
     static let longitude = -122.8886
+    // NOAA hi/lo prediction extremes, 2008–2026, feet above MLLW (not observed records).
+    static let predictedLow = -2.050
+    static let predictedHigh = 6.641
     static let timeZone = TimeZone(identifier: "America/Los_Angeles")!
 
     /// Change this to match your team's App Group (also in the entitlements files).

@@ -12,6 +12,10 @@ export const STATION = {
   lng: -122.8886,
   datum: 'MLLW',
   units: 'ft',
+  // NOAA hi/lo prediction extremes, 2008–2026, feet above MLLW.
+  // Not observed records; see README for the source and fixed chart padding.
+  predictedLow: -2.050,
+  predictedHigh: 6.641,
 };
 
 const API = 'https://api.tidesandcurrents.noaa.gov/api/prod/datagetter';

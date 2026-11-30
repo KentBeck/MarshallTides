@@ -42,9 +42,8 @@ struct TideChart: View {
         let pw = size.width - m.left - m.right, ph = size.height - m.top - m.bottom
         guard pw > 0, ph > 0, window.curve.count > 1 else { return }
 
-        let heights = window.curve.map(\.height)
-        let lo = heights.min() ?? 0, hi = heights.max() ?? 1
-        let yMin = floor(lo - (s.compact ? 0.4 : 0.8)), yMax = ceil(hi + (s.compact ? 0.8 : 1.2))
+        // Fixed across days and widget sizes, with room for labels.
+        let yMin = floor(Station.predictedLow - 0.8), yMax = ceil(Station.predictedHigh + 1.2)
         let span = window.end.timeIntervalSince(window.start)
         func x(_ t: Date) -> CGFloat { m.left + CGFloat(t.timeIntervalSince(window.start) / span) * pw }
         func y(_ h: Double) -> CGFloat { m.top + CGFloat((yMax - h) / (yMax - yMin)) * ph }

@@ -1,29 +1,47 @@
-# Publishes the page to GitHub Pages so it can fetch live data.
-# One-time setup: repository Settings → Pages → Source: "GitHub Actions".
-name: Deploy to GitHub Pages
+name: Publish to kentbeck.com
 on:
   push:
     branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  group: publish-website
+  cancel-in-progress: false
 jobs:
-  deploy:
+  publish:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - run: node --test test/*.test.mjs
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test
+        run: node --test test/*.test.mjs
+      - name: Build standalone page
+        run: node build.mjs
+      - name: Check out website
+        uses: actions/checkout@v4
+        with:
+          repository: KentBeck/KentBeck.com
+          ref: main
+          token: ${{ secrets.WEBSITE_PUBLISH_TOKEN }}
+          path: website
+      - name: Update tides page
+        working-directory: website
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          mkdir -p tides
+          cp ../dist/marshall-tides.html tides/index.html
+          git add tides/index.html
+          if git diff --cached --quiet; then
+            echo "Tides page is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update tides from MarshallTides ${SOURCE_SHA}"
+          git push origin HEAD:main

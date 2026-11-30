@@ -27,25 +27,25 @@ jobs:
           node-version: 22
       - run: node --test test/*.test.mjs
       - run: node build.mjs
-      - uses: actions/checkout@v4
-        with:
-          repository: KentBeck/KentBeck.com
-          ref: main
-          token: ${{ secrets.WEBSITE_PUBLISH_TOKEN }}
-          path: website
       - name: Publish the built page
         env:
+          GH_TOKEN: ${{ secrets.WEBSITE_PUBLISH_TOKEN }}
           SOURCE_SHA: ${{ github.sha }}
         run: |
-          mkdir -p website/tides
-          cp dist/marshall-tides.html website/tides/index.html
-          cd website
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tides/index.html
-          if git diff --cached --quiet; then
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::Set the WEBSITE_PUBLISH_TOKEN repository secret."
+            exit 1
+          fi
+          path="repos/KentBeck/KentBeck.com/contents/tides/index.html"
+          current_sha=$(gh api "$path?ref=main" --jq .sha)
+          built_sha=$(git hash-object dist/marshall-tides.html)
+          if [ "$current_sha" = "$built_sha" ]; then
             echo "The published page is already up to date."
           else
-            git commit -m "Update tides from MarshallTides ${SOURCE_SHA}"
-            git push origin HEAD:main
+            jq -n \
+              --arg message "Update tides from MarshallTides ${SOURCE_SHA}" \
+              --arg sha "$current_sha" \
+              --rawfile content dist/marshall-tides.html \
+              '{message: $message, sha: $sha, branch: "main", content: ($content | @base64)}' |
+              gh api --method PUT "$path" --input - --silent
           fi

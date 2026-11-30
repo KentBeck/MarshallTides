@@ -43,4 +43,18 @@ final class AstroTests: XCTestCase {
         XCTAssertEqual(Astro.moonPhaseName(0.6), "Waning gibbous")
         XCTAssertEqual(Astro.moonPhaseName(0.9), "Waning crescent")
     }
+    func testMoonBandsClipOvernightIntervals() {
+        let start = wall(2026, 9, 24, 0, 0)
+        func hour(_ h: Double) -> Date { start.addingTimeInterval(h * 3600) }
+        let events = [SkyEvent(time: hour(-2), kind: .moonrise),
+                      SkyEvent(time: hour(6), kind: .moonset),
+                      SkyEvent(time: hour(22), kind: .moonrise),
+                      SkyEvent(time: hour(30), kind: .moonset)]
+        XCTAssertEqual(TideModel.moonBands(events: events, start: start, end: hour(24)),
+                       [NightBand(from: start, to: hour(6)), NightBand(from: hour(22), to: hour(24))])
+        XCTAssertEqual(TideModel.moonBands(events: events, start: hour(8), end: hour(20)), [])
+        XCTAssertEqual(TideModel.moonBands(events: [], start: start, end: hour(24), initiallyUp: true),
+                       [NightBand(from: start, to: hour(24))])
+        XCTAssertEqual(TideModel.moonBands(events: [], start: start, end: hour(24)), [])
+    }
 }

@@ -5,14 +5,7 @@ struct SkyEvent: Equatable {
     let time: Date
     let kind: Kind
     var isSun: Bool { kind == .sunrise || kind == .sunset }
-    var symbol: String {
-        switch kind {
-        case .sunrise: return "sunrise.fill"
-        case .sunset: return "sunset.fill"
-        case .moonrise: return "moonrise.fill"
-        case .moonset: return "moonset.fill"
-        }
-    }
+
 }
 
 struct NightBand: Equatable { let from: Date; let to: Date }
@@ -24,6 +17,7 @@ struct ChartWindow {
     let extremes: [TideExtreme]
     let sun: [SkyEvent]
     let moon: [SkyEvent]
+    let moonUp: [NightBand]
     let nights: [NightBand]
 }
 
@@ -48,6 +42,11 @@ struct TideModel {
     let moonEvents: [SkyEvent]
     let hourly: [Forecast.Hour]
 
+    var moonSymbol: String {
+        let names = ["new.moon", "waxing.crescent", "first.quarter", "waxing.gibbous",
+                     "full.moon", "waning.gibbous", "last.quarter", "waning.crescent"]
+        return "moonphase." + names[Int((moonIllumination.phase * 8).rounded()) % 8]
+    }
     var extremes: [TideExtreme] { data.extremes }
     var weather: Forecast.Current { data.forecast.current }
     var daily: [Forecast.Day] { data.forecast.daily }
@@ -91,7 +90,29 @@ struct TideModel {
             extremes: data.extremes.filter { inWindow($0.time) },
             sun: sunEvents.filter { inWindow($0.time) },
             moon: moonEvents.filter { inWindow($0.time) },
+            moonUp: Self.moonBands(events: moonEvents, start: start, end: end,
+                                   initiallyUp: Astro.moonPosition(at: start, lat: Station.latitude, lng: Station.longitude).altitude > 0.133 * .pi / 180),
             nights: Self.nightBands(sun: sunEvents, start: start, end: end))
+    }
+
+    /// Above-horizon intervals clipped to the chart, including overnight spans.
+    static func moonBands(events: [SkyEvent], start: Date, end: Date, initiallyUp: Bool = false) -> [NightBand] {
+        var rise: Date? = initiallyUp ? start : nil
+        var bands: [NightBand] = []
+        for event in events.sorted(by: { $0.time < $1.time }) {
+            if event.time <= start {
+                rise = event.kind == .moonrise ? start : nil
+                continue
+            }
+            if event.time > end { break }
+            if event.kind == .moonrise { rise = event.time }
+            else if let from = rise {
+                bands.append(NightBand(from: from, to: event.time))
+                rise = nil
+            }
+        }
+        if let from = rise, from < end { bands.append(NightBand(from: from, to: end)) }
+        return bands.filter { $0.to > $0.from }
     }
 
     /// [sunset, next sunrise] pairs clipped to [start, end].

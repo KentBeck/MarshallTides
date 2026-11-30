@@ -16,8 +16,8 @@ struct ChartStyle {
 
     static let full = ChartStyle()
     static let widgetMedium = ChartStyle(compact: true, nowLabel: false)
-    static let widgetSmall = ChartStyle(compact: true, rail: false, axes: false, labels: false, nowLabel: false)
-    static let sparkline = ChartStyle(compact: true, rail: false, axes: false, labels: false, area: false, nowLabel: false)
+    static let widgetSmall = ChartStyle(compact: true, rail: true, axes: false, labels: false, nowLabel: false)
+    static let sparkline = ChartStyle(compact: true, rail: true, axes: false, labels: false, area: false, nowLabel: false)
 }
 
 /// The tide curve: one scale, night shading from the sun events, a sun/moon
@@ -38,7 +38,7 @@ struct TideChart: View {
         let s = style
         let m: (top: CGFloat, right: CGFloat, bottom: CGFloat, left: CGFloat) = s.compact
             ? (s.rail ? 16 : 6, 6, s.axes ? 14 : 6, s.axes ? 18 : 6)
-            : (s.rail ? 52 : 16, 16, s.axes ? 30 : 12, s.axes ? 40 : 12)
+            : (s.rail ? 32 : 16, 16, s.axes ? 30 : 12, s.axes ? 40 : 12)
         let pw = size.width - m.left - m.right, ph = size.height - m.top - m.bottom
         guard pw > 0, ph > 0, window.curve.count > 1 else { return }
 
@@ -51,10 +51,25 @@ struct TideChart: View {
         let bottom = m.top + ph
         let mono = Font.Design.monospaced
 
-        // night
+        // On the Watch, a lighter daytime field and dark nights remain
+        // distinguishable at complication sizes and low screen brightness.
+        #if os(watchOS)
+        ctx.fill(Path(CGRect(x: m.left, y: m.top, width: pw, height: ph)),
+                 with: .color(.white.opacity(0.22)))
+        #endif
         for b in window.nights {
-            ctx.fill(Path(CGRect(x: x(b.from), y: m.top, width: x(b.to) - x(b.from), height: ph)),
-                     with: .color(ink.opacity(0.07)))
+            let band = Path(CGRect(x: x(b.from), y: m.top, width: x(b.to) - x(b.from), height: ph))
+            #if os(watchOS)
+            ctx.fill(band, with: .color(.black.opacity(0.92)))
+            for edge in [b.from, b.to] where edge > window.start && edge < window.end {
+                var boundary = Path()
+                boundary.move(to: CGPoint(x: x(edge), y: m.top))
+                boundary.addLine(to: CGPoint(x: x(edge), y: bottom))
+                ctx.stroke(boundary, with: .color(.white.opacity(0.3)), lineWidth: 1)
+            }
+            #else
+            ctx.fill(band, with: .color(ink.opacity(0.07)))
+            #endif
         }
         // grid and y labels
         let step: Double = yMax - yMin > 7 ? 2 : 1
@@ -149,23 +164,28 @@ struct TideChart: View {
                      at: CGPoint(x: xn + (right ? 10 : -10), y: yn), anchor: right ? .leading : .trailing)
         }
 
-        // sun / moon rail
+        // The connecting line means the moon is above the horizon.
         if s.rail {
-            let glyph: CGFloat = s.compact ? 10 : 14
-            func row(_ events: [SkyEvent], _ yTop: CGFloat, _ color: Color) {
-                for ev in events {
-                    let xx = x(ev.time)
-                    var img = ctx.resolve(Image(systemName: ev.symbol))
-                    img.shading = .color(color)
-                    ctx.draw(img, in: CGRect(x: xx - glyph / 2, y: yTop, width: glyph, height: glyph))
-                    if !s.compact {
-                        ctx.draw(Text(Fmt.timeShort(ev.time)).font(.system(size: 10, design: mono)).foregroundStyle(inkSecondary),
-                                 at: CGPoint(x: xx, y: yTop + glyph + 2), anchor: .top)
-                    }
+            let glyph: CGFloat = s.compact ? 10 : 16
+            let top: CGFloat = 1, center = top + glyph / 2
+            let moonColor = s.area ? Palette.moon : tint
+            for band in window.moonUp {
+                var line = Path()
+                line.move(to: CGPoint(x: x(band.from), y: center))
+                line.addLine(to: CGPoint(x: x(band.to), y: center))
+                ctx.stroke(line, with: .color(moonColor), style: StrokeStyle(lineWidth: 2, lineCap: .round))
+            }
+            for event in window.moon {
+                let xx = x(event.time)
+                let rect = CGRect(x: xx - glyph / 2, y: top, width: glyph, height: glyph)
+                MoonDisc.draw(&ctx, in: rect, phase: Astro.moonIllumination(at: event.time).phase,
+                              lit: moonColor, dark: inkSecondary.opacity(0.3))
+                if !s.compact {
+                    ctx.draw(Text(Fmt.timeShort(event.time))
+                        .font(.system(size: 10, design: mono)).foregroundStyle(inkSecondary),
+                        at: CGPoint(x: xx, y: top + glyph + 2), anchor: .top)
                 }
             }
-            if s.compact { row(window.sun, 2, Palette.sun); row(window.moon, 2, Palette.moon) }
-            else { row(window.sun, 0, Palette.sun); row(window.moon, 26, Palette.moon) }
         }
     }
 
@@ -183,27 +203,49 @@ struct MoonPhaseView: View {
 
     var body: some View {
         Canvas { ctx, sz in
-            let r = sz.width / 2 - 1, c = CGPoint(x: sz.width / 2, y: sz.height / 2)
-            ctx.fill(Path(ellipseIn: CGRect(x: c.x - r, y: c.y - r, width: 2 * r, height: 2 * r)), with: .color(dark))
-            let k = cos(2 * .pi * phase), rx = max(0.01, abs(k) * r)
-            let waxing = phase < 0.5
-            let bulgeToLit = phase < 0.25 || phase > 0.75
-            var p = Path()
-            p.move(to: CGPoint(x: c.x, y: c.y - r))
-            // lit limb: right half while waxing, left while waning
-            p.addArc(center: c, radius: r, startAngle: .degrees(-90), endAngle: .degrees(90), clockwise: !waxing)
-            // terminator: half-ellipse back to the top
-            let bulgeRight = waxing ? bulgeToLit : !bulgeToLit
-            let steps = 24
-            for i in 0...steps {
-                let a = Double.pi / 2 - Double(i) / Double(steps) * .pi // 90° -> -90°
-                let px = c.x + (bulgeRight ? 1 : -1) * rx * CGFloat(cos(a))
-                let py = c.y + r * CGFloat(sin(a))
-                p.addLine(to: CGPoint(x: px, y: py))
-            }
-            p.closeSubpath()
-            ctx.fill(p, with: .color(lit))
+            MoonDisc.draw(&ctx, in: CGRect(origin: .zero, size: sz), phase: phase, lit: lit, dark: dark)
         }
         .frame(width: size, height: size)
+        .accessibilityLabel(Astro.moonPhaseName(phase))
+    }
+}
+
+/// Shared geometry for chart markers and standalone phase icons.
+enum MoonDisc {
+    static func draw(_ ctx: inout GraphicsContext, in rect: CGRect, phase: Double, lit: Color, dark: Color) {
+        let r = rect.width / 2 - 1, c = CGPoint(x: rect.midX, y: rect.midY)
+        ctx.fill(Path(ellipseIn: CGRect(x: c.x - r, y: c.y - r, width: 2 * r, height: 2 * r)), with: .color(dark))
+        let k = cos(2 * .pi * phase), rx = abs(k) * r
+        let waxing = phase < 0.5
+        let bulgeToLit = phase < 0.25 || phase > 0.75
+        var p = Path()
+        p.move(to: CGPoint(x: c.x, y: c.y - r))
+        p.addArc(center: c, radius: r, startAngle: .degrees(-90), endAngle: .degrees(90), clockwise: !waxing)
+        let bulgeRight = waxing ? bulgeToLit : !bulgeToLit
+        for i in 0...32 {
+            let a = Double.pi / 2 - Double(i) / 32 * .pi
+            p.addLine(to: CGPoint(x: c.x + (bulgeRight ? 1 : -1) * rx * CGFloat(cos(a)), y: c.y + r * CGFloat(sin(a))))
+        }
+        p.closeSubpath()
+        ctx.fill(p, with: .color(lit))
+    }
+}
+
+/// Preserve cloud cover while replacing the generic nighttime crescent.
+struct WeatherIcon: View {
+    let symbol: String
+    let date: Date
+    var size: CGFloat = 18
+    var body: some View {
+        if symbol.contains("moon") {
+            ZStack(alignment: .bottomLeading) {
+                MoonPhaseView(phase: Astro.moonIllumination(at: date).phase, size: size)
+                if symbol.contains("cloud") {
+                    Image(systemName: "cloud.fill").font(.system(size: size * 0.7))
+                }
+            }
+        } else {
+            Image(systemName: symbol)
+        }
     }
 }

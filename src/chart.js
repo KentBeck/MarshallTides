@@ -1,14 +1,15 @@
 // The tide curve. One scale, thin marks, night shading from the sun events,
-// a sun/moon rail along the top, and a crosshair on hover.
+// a moon visibility rail along the top, and a crosshair on hover.
 
 import { fmtHour, fmtHourShort, fmtTime, fmtTimeShort, fmtWeekday, fmtDay, startOfDay, localParts, HOUR } from './time.js';
+import { moonIllumination } from './astro.js';
 import { heightAt } from './tides.js';
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const fmtFt = h => (Math.round(h * 10) / 10).toFixed(1);
 
 /**
- * opts: width, height, compact (widget scale), rail (sun/moon row), axes,
+ * opts: width, height, compact (widget scale), rail (moon-up row), axes,
  *       labels (hi/lo labels), hover, extremes (full list for hover lookups)
  */
 export function renderTideChart(container, win, opts = {}) {
@@ -19,7 +20,7 @@ export function renderTideChart(container, win, opts = {}) {
 
   const m = compact
     ? { top: rail ? 16 : 6, right: 6, bottom: axes ? 14 : 6, left: axes ? 18 : 6 }
-    : { top: rail ? 52 : 16, right: 16, bottom: axes ? 30 : 12, left: axes ? 40 : 12 };
+    : { top: rail ? 32 : 16, right: 16, bottom: axes ? 30 : 12, left: axes ? 40 : 12 };
   const pw = width - m.left - m.right, ph = height - m.top - m.bottom;
 
   const heights = win.curve.map(p => p.height);
@@ -30,10 +31,15 @@ export function renderTideChart(container, win, opts = {}) {
   const y = h => m.top + (yMax - h) / (yMax - yMin) * ph;
   const bottom = m.top + ph;
 
-  const out = [];
+  const out = [`<rect class="c-daylight" x="${m.left}" y="${m.top}" width="${pw}" height="${ph}"/>`];
   // night
   for (const b of win.nights) {
     out.push(`<rect class="c-night" x="${x(b.from).toFixed(1)}" y="${m.top}" width="${(x(b.to) - x(b.from)).toFixed(1)}" height="${ph}"/>`);
+  }
+  for (const band of win.nights) {
+    for (const edge of [band.from, band.to]) {
+      if (edge > win.start && edge < win.end) out.push(`<line class="c-night-edge" x1="${x(edge)}" x2="${x(edge)}" y1="${m.top}" y2="${bottom}"/>`);
+    }
   }
   // grid + y labels
   const step = yMax - yMin > 7 ? 2 : 1;
@@ -96,18 +102,17 @@ export function renderTideChart(container, win, opts = {}) {
     out.push(`<text class="c-now-lab" x="${(xn + (right ? 10 : -10)).toFixed(1)}" y="${(yn + 4).toFixed(1)}" text-anchor="${right ? 'start' : 'end'}">${fmtFt(hn)} ft now</text>`);
   }
 
-  // sun / moon rail
+  // A continuous line marks time above the horizon; phase discs mark events.
   if (rail) {
-    const glyph = compact ? 10 : 14;
-    const row = (events, yTop, cls) => {
-      for (const ev of events) {
-        const xx = x(ev.time);
-        out.push(`<use class="c-rail ${cls}" href="#i-${ev.kind}" x="${(xx - glyph / 2).toFixed(1)}" y="${yTop}" width="${glyph}" height="${glyph}"/>`);
-        if (!compact) out.push(`<text class="c-rail-t" x="${xx.toFixed(1)}" y="${yTop + glyph + 11}" text-anchor="middle">${esc(fmtTimeShort(ev.time))}</text>`);
-      }
-    };
-    if (compact) { row(win.sun, 2, 'c-sun'); row(win.moon, 2, 'c-moon'); }
-    else { row(win.sun, 0, 'c-sun'); row(win.moon, 26, 'c-moon'); }
+    const glyph = compact ? 10 : 16, yTop = 1, yy = yTop + glyph / 2;
+    for (const band of win.moonUp) {
+      out.push(`<line class="c-moon-up" x1="${x(band.from)}" x2="${x(band.to)}" y1="${yy}" y2="${yy}"><title>Moon above horizon: ${esc(fmtTime(band.from))} – ${esc(fmtTime(band.to))}</title></line>`);
+    }
+    for (const ev of win.moon) {
+      const xx = x(ev.time);
+      out.push(`<g transform="translate(${xx - glyph / 2},${yTop})"><title>${ev.kind === 'moonrise' ? 'Moonrise' : 'Moonset'} ${esc(fmtTime(ev.time))}</title>${moonSvg(moonIllumination(ev.time).phase, glyph)}</g>`);
+      if (!compact) out.push(`<text class="c-rail-t" x="${xx}" y="${yTop + glyph + 11}" text-anchor="middle">${esc(fmtTimeShort(ev.time))}</text>`);
+    }
   }
 
   container.innerHTML = `<svg class="chart${compact ? ' chart-compact' : ''}" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="Tide height over time">${out.join('')}<g class="c-hover" hidden><line class="c-cross" y1="${m.top}" y2="${bottom}"/><circle class="c-hover-dot" r="4"/></g></svg>`;
@@ -141,4 +146,24 @@ function wireHover(container, win, s) {
   const leave = () => { g.hidden = true; tip.hidden = true; };
   svg.addEventListener('pointermove', move);
   svg.addEventListener('pointerleave', leave);
+}
+
+export function moonSvg(phase, size = 24, cls = '') {
+  const r = size / 2 - 1, cx = size / 2, cy = size / 2;
+  const k = Math.cos(2 * Math.PI * phase), rx = Math.max(0.01, Math.abs(k) * r);
+  const waxing = phase < 0.5;
+  // lit limb on the right while waxing, left while waning; the terminator
+  // bulges toward the lit side before the quarter and away after it.
+  const limbSweep = waxing ? 1 : 0;
+  const bulgeToLit = phase < 0.25 || phase > 0.75;
+  const termSweep = waxing ? (bulgeToLit ? 0 : 1) : (bulgeToLit ? 1 : 0);
+  const d = `M${cx} ${cy - r}A${r} ${r} 0 0 ${limbSweep} ${cx} ${cy + r}A${rx} ${r} 0 0 ${termSweep} ${cx} ${cy - r}Z`;
+  return `<svg class="moon ${cls}" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle class="moon-dark" cx="${cx}" cy="${cy}" r="${r}"/><path class="moon-lit" d="${d}"/></svg>`;
+}
+
+
+/** Weather retains its condition; a nighttime moon uses the date's actual phase. */
+export function weatherIcon(id, date, cls = '') {
+  return id === 'moon' ? moonSvg(moonIllumination(date).phase, 24, cls)
+    : `<svg class="ic ${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
 }

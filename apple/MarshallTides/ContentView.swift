@@ -108,7 +108,6 @@ private struct NowStrip: View {
             Readout("Sun") {
                 let next = m.isDaytime ? m.sun.sunset : (m.nextSunEvent?.time ?? m.sun.sunrise)
                 HStack(spacing: 6) {
-                    Image(systemName: m.isDaytime ? "sunset.fill" : "sunrise.fill").foregroundStyle(Palette.sun)
                     Text(Fmt.time(next)).font(.system(size: 28, weight: .medium, design: .monospaced))
                 }
                 Text("\(Text(m.isDaytime ? "Sunset" : "Sunrise").bold()) in \(Fmt.duration(next.timeIntervalSince(m.now)))")
@@ -125,7 +124,7 @@ private struct NowStrip: View {
             }
             Readout("Weather") {
                 HStack(spacing: 6) {
-                    Image(systemName: cond.symbol).foregroundStyle(.secondary)
+                    WeatherIcon(symbol: cond.symbol, date: m.now).foregroundStyle(.secondary)
                     Text(Fmt.degrees(m.weather.temp)).font(.system(size: 28, weight: .medium, design: .monospaced))
                 }
                 Text("\(Text(cond.label).bold()) · wind \(Weather.compass(m.weather.direction)) \(Fmt.mph(m.weather.wind)) mph, gusts \(Fmt.mph(m.weather.gust))")
@@ -162,7 +161,7 @@ private struct HourlyStrip: View {
                     let cond = Weather.describe(code: h.code, isDay: h.isDay)
                     VStack(spacing: 4) {
                         Text(Fmt.hourShort(h.time)).font(.caption2).foregroundStyle(.secondary)
-                        Image(systemName: cond.symbol).font(.body).foregroundStyle(.secondary).frame(height: 20)
+                        WeatherIcon(symbol: cond.symbol, date: h.time).font(.body).foregroundStyle(.secondary).frame(height: 20)
                         Capsule().fill(Palette.tide.opacity(0.85))
                             .frame(width: 6, height: 6 + 18 * CGFloat((h.temp - lo) / max(hi - lo, 1)))
                         Text(Fmt.degrees(h.temp)).font(.caption.weight(.semibold).monospacedDigit())
@@ -191,7 +190,7 @@ private struct DailyRow: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(i == 0 ? "Today" : Fmt.weekday(d.date)).font(.caption.weight(.semibold)).textCase(.uppercase)
                     HStack(spacing: 4) {
-                        Image(systemName: cond.symbol).foregroundStyle(.secondary)
+                        WeatherIcon(symbol: cond.symbol, date: d.date).foregroundStyle(.secondary)
                         Text(cond.label).foregroundStyle(.secondary)
                     }
                     .font(.caption)

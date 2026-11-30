@@ -1,0 +1,884 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		020164817F4AAA7CD1E189CC /* Tides.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A502789CF0009DC958F73FC /* Tides.swift */; };
+		0505B9160B75C40E53F7CB17 /* Astro.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62145813FE3B3D5F6C6F4303 /* Astro.swift */; };
+		070A80107BC72F2E03471F01 /* Tides.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A502789CF0009DC958F73FC /* Tides.swift */; };
+		0A2986DA8CCAA3B086F6C468 /* MarshallTidesWatchWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C70054DB7A06C20D20D4BE85 /* MarshallTidesWatchWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		149F8BBB72A5475301F9E64B /* Station.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49141858954BC5E9D3557F30 /* Station.swift */; };
+		14DE92215E7415E64AE2DA43 /* Tides.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A502789CF0009DC958F73FC /* Tides.swift */; };
+		17D6320793C748DF0F44C8C9 /* TideModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9EE54592F677263DE6D7FF5 /* TideModel.swift */; };
+		18BD6E725A579EF721087CA2 /* MarshallTidesWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79C180090E3DEFAF145B4BD9 /* MarshallTidesWatchApp.swift */; };
+		1997839B44EF33A69CC311CC /* TideChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18F4484B7C856C5352B4CA04 /* TideChart.swift */; };
+		19CD141BD2A32385EC08B23A /* TideChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18F4484B7C856C5352B4CA04 /* TideChart.swift */; };
+		27C476371DBFD9E0FB7637C3 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F16CDA9213601F5CFDB3BD6 /* ContentView.swift */; };
+		2C4B1FA9F4611B94B251CC60 /* TideModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9EE54592F677263DE6D7FF5 /* TideModel.swift */; };
+		3C083AF52A1DA6BC38B62CF8 /* Astro.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62145813FE3B3D5F6C6F4303 /* Astro.swift */; };
+		3F86DF73FA2DCC4D99AE67CD /* Weather.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5187F990EFB4CDA3B1082FE2 /* Weather.swift */; };
+		42ACE798F15708BC4CEE7AEA /* Astro.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62145813FE3B3D5F6C6F4303 /* Astro.swift */; };
+		4F6268F86A4272F22F08A02C /* TideWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0027AFEC91FD5ED542AFE477 /* TideWidget.swift */; };
+		51314542CED7F3CC68AAA5AC /* DataStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2ED27C47DD77DDFCF549B17B /* DataStore.swift */; };
+		5BCB59EAE66F4828647EDC46 /* Weather.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5187F990EFB4CDA3B1082FE2 /* Weather.swift */; };
+		5D89B45327214864351E4F7F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DF9C98B67EAD4EE024F0E5B5 /* Assets.xcassets */; };
+		5ED317BBD3CDAC4CC964CAE1 /* DataStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2ED27C47DD77DDFCF549B17B /* DataStore.swift */; };
+		65272463512BFF9712FF7878 /* WatchContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B143643F13E9DAFB810B4A1F /* WatchContentView.swift */; };
+		67E56685B85610E0851951C6 /* Station.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49141858954BC5E9D3557F30 /* Station.swift */; };
+		6A731BAC4943DB664EE5DF92 /* Astro.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62145813FE3B3D5F6C6F4303 /* Astro.swift */; };
+		6B3E33D0F367B01BDBB8E3E4 /* Tides.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A502789CF0009DC958F73FC /* Tides.swift */; };
+		6B4E17F542D0B8B96AD3F629 /* MarshallTidesWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 8C5982B54AB338A650721631 /* MarshallTidesWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		73C42F74711BB44D6CDB99A6 /* DataStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2ED27C47DD77DDFCF549B17B /* DataStore.swift */; };
+		7CBE8BAEDC32E2E03148CB2A /* TideChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18F4484B7C856C5352B4CA04 /* TideChart.swift */; };
+		808596F2D0068BDE9D4AD9A8 /* Formatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BD842E7513B1843152EA047 /* Formatting.swift */; };
+		854AEE7B44D50C920092846F /* DataStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2ED27C47DD77DDFCF549B17B /* DataStore.swift */; };
+		8861AD83FDC3DC42F6413327 /* MarshallTidesApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5BEA5FA3606622CB3D6ABEB /* MarshallTidesApp.swift */; };
+		8DCE50619EC276A68AF808F6 /* Formatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BD842E7513B1843152EA047 /* Formatting.swift */; };
+		8EDA57FB4AA333E99C3E62FC /* Formatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BD842E7513B1843152EA047 /* Formatting.swift */; };
+		8F45845B7C052612567B9563 /* Weather.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5187F990EFB4CDA3B1082FE2 /* Weather.swift */; };
+		8FC476BB4BB335E370886FB8 /* Weather.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5187F990EFB4CDA3B1082FE2 /* Weather.swift */; };
+		91B73708D2EF200C9836B125 /* Formatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BD842E7513B1843152EA047 /* Formatting.swift */; };
+		99AB87B85E4147F6401AE6F3 /* Astro.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62145813FE3B3D5F6C6F4303 /* Astro.swift */; };
+		9A62A4CB7EAFA6A9A04D854C /* MarshallTidesWatchWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1608C308877A51FF9E2C1487 /* MarshallTidesWatchWidgetBundle.swift */; };
+		A9419243E767694DC1C16124 /* MarshallTidesWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = F914784EF4C7F61D8A74AF95 /* MarshallTidesWidgetBundle.swift */; };
+		A988B0255DB54644DA21D759 /* Formatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BD842E7513B1843152EA047 /* Formatting.swift */; };
+		C2563A5E07B593E1BD5EEC71 /* Tides.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A502789CF0009DC958F73FC /* Tides.swift */; };
+		C67D900B29B3BECB598C5E56 /* TideModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9EE54592F677263DE6D7FF5 /* TideModel.swift */; };
+		D1B986999B56254468616645 /* TideChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18F4484B7C856C5352B4CA04 /* TideChart.swift */; };
+		DACBCF359CB22206FE0980BC /* TideModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9EE54592F677263DE6D7FF5 /* TideModel.swift */; };
+		DD683D496F8DE1DB70A9EA78 /* TidesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B7783E090134C08FFA6B759 /* TidesTests.swift */; };
+		DDB0E058D7EE9D53E8556853 /* DataStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2ED27C47DD77DDFCF549B17B /* DataStore.swift */; };
+		DFE71AFAB9FB11EC3B73FB9C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5531546E3FA6529B36DA2E4E /* Assets.xcassets */; };
+		E90394BD25512D6188406D34 /* TideWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0027AFEC91FD5ED542AFE477 /* TideWidget.swift */; };
+		EAB5FE1F656A7F6683B7B4F3 /* Station.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49141858954BC5E9D3557F30 /* Station.swift */; };
+		EC03AA4217C495CD4F8C703B /* MarshallTidesWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 172EA01F27D9B81F7ED8E1CF /* MarshallTidesWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		ED51CE1D3DA263919408E26B /* Station.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49141858954BC5E9D3557F30 /* Station.swift */; };
+		F43D974858824B6CCDD2F512 /* TideModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9EE54592F677263DE6D7FF5 /* TideModel.swift */; };
+		F535D21BB88ED109537D3566 /* TideChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18F4484B7C856C5352B4CA04 /* TideChart.swift */; };
+		F7EA901F480094B659FBD2BC /* Station.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49141858954BC5E9D3557F30 /* Station.swift */; };
+		FD4387FE9747AD63B2ED6189 /* Weather.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5187F990EFB4CDA3B1082FE2 /* Weather.swift */; };
+		FFD74051DD6B65E3604BC431 /* AstroTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE78FD818450138501006864 /* AstroTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		3BB45671862831550E518597 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9AFCB324C32EAD339E1DD855 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 535DFCB9BC1D49353E3940FA;
+			remoteInfo = MarshallTidesWidget;
+		};
+		BECAE13CA47C7B103C67C775 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9AFCB324C32EAD339E1DD855 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 16F7D145FE0571E063DAE61F;
+			remoteInfo = MarshallTidesWatchWidget;
+		};
+		FC7E461EF6AAB14A67BE5D01 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9AFCB324C32EAD339E1DD855 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 064F67D2F34582EE8BA26D81;
+			remoteInfo = MarshallTidesWatch;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		1AA4641463A81D1B6F04963C /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				EC03AA4217C495CD4F8C703B /* MarshallTidesWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5B438B9C4565BD38E08115CB /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				0A2986DA8CCAA3B086F6C468 /* MarshallTidesWatchWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BCA81624D7E07DC1FC1E4E0D /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				6B4E17F542D0B8B96AD3F629 /* MarshallTidesWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0027AFEC91FD5ED542AFE477 /* TideWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TideWidget.swift; sourceTree = "<group>"; };
+		1608C308877A51FF9E2C1487 /* MarshallTidesWatchWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarshallTidesWatchWidgetBundle.swift; sourceTree = "<group>"; };
+		172EA01F27D9B81F7ED8E1CF /* MarshallTidesWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = MarshallTidesWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		18F4484B7C856C5352B4CA04 /* TideChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TideChart.swift; sourceTree = "<group>"; };
+		241823B6C416FDD24B3C9668 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		2ED27C47DD77DDFCF549B17B /* DataStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataStore.swift; sourceTree = "<group>"; };
+		311007519FFC69996F66BAED /* MarshallTidesWatchWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MarshallTidesWatchWidget.entitlements; sourceTree = "<group>"; };
+		3BD842E7513B1843152EA047 /* Formatting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Formatting.swift; sourceTree = "<group>"; };
+		3F96C970BFF38CA3616F3D3D /* MarshallTidesWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MarshallTidesWidget.entitlements; sourceTree = "<group>"; };
+		49141858954BC5E9D3557F30 /* Station.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Station.swift; sourceTree = "<group>"; };
+		4EF642E0855C53910B135145 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		5187F990EFB4CDA3B1082FE2 /* Weather.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Weather.swift; sourceTree = "<group>"; };
+		5531546E3FA6529B36DA2E4E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		5B7783E090134C08FFA6B759 /* TidesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TidesTests.swift; sourceTree = "<group>"; };
+		5D41CE43FE55F93B6CB26578 /* MarshallTidesTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = MarshallTidesTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5F473170CCB86493B1522BFE /* MarshallTides.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MarshallTides.entitlements; sourceTree = "<group>"; };
+		62145813FE3B3D5F6C6F4303 /* Astro.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Astro.swift; sourceTree = "<group>"; };
+		79C180090E3DEFAF145B4BD9 /* MarshallTidesWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarshallTidesWatchApp.swift; sourceTree = "<group>"; };
+		8C5982B54AB338A650721631 /* MarshallTidesWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MarshallTidesWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8F16CDA9213601F5CFDB3BD6 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		9A502789CF0009DC958F73FC /* Tides.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tides.swift; sourceTree = "<group>"; };
+		AE78FD818450138501006864 /* AstroTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AstroTests.swift; sourceTree = "<group>"; };
+		B143643F13E9DAFB810B4A1F /* WatchContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchContentView.swift; sourceTree = "<group>"; };
+		C70054DB7A06C20D20D4BE85 /* MarshallTidesWatchWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MarshallTidesWatchWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		CBC82EC4F408A13C40FA86EF /* MarshallTides.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = MarshallTides.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D1487CC0931FCBFA7C8C03F6 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		DF9C98B67EAD4EE024F0E5B5 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F41829D75E6532485502E39D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		F5BEA5FA3606622CB3D6ABEB /* MarshallTidesApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarshallTidesApp.swift; sourceTree = "<group>"; };
+		F914784EF4C7F61D8A74AF95 /* MarshallTidesWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarshallTidesWidgetBundle.swift; sourceTree = "<group>"; };
+		F9EE54592F677263DE6D7FF5 /* TideModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TideModel.swift; sourceTree = "<group>"; };
+		FCC3494EB90D66A019A7495E /* MarshallTidesWatch.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MarshallTidesWatch.entitlements; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		32E2272CEAB3241BF8EEC948 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				CBC82EC4F408A13C40FA86EF /* MarshallTides.app */,
+				5D41CE43FE55F93B6CB26578 /* MarshallTidesTests.xctest */,
+				8C5982B54AB338A650721631 /* MarshallTidesWatch.app */,
+				C70054DB7A06C20D20D4BE85 /* MarshallTidesWatchWidget.appex */,
+				172EA01F27D9B81F7ED8E1CF /* MarshallTidesWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		45A2A69B9663DB7F6B668BA7 = {
+			isa = PBXGroup;
+			children = (
+				ACB671D2D2226307149711B7 /* MarshallTides */,
+				92C733A12EBF3B127AB8FF7C /* MarshallTidesWatch */,
+				4A0319CF8C3778B57935BFBE /* MarshallTidesWatchWidget */,
+				759BCDAD4122151CD00AD40A /* MarshallTidesWidget */,
+				F69DCAE78708329ACE98850D /* Shared */,
+				DBA6734F6254897F6D7599F1 /* SharedWidget */,
+				C56C017BB8C1579AA71B47A4 /* Tests */,
+				32E2272CEAB3241BF8EEC948 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		4A0319CF8C3778B57935BFBE /* MarshallTidesWatchWidget */ = {
+			isa = PBXGroup;
+			children = (
+				241823B6C416FDD24B3C9668 /* Info.plist */,
+				311007519FFC69996F66BAED /* MarshallTidesWatchWidget.entitlements */,
+				1608C308877A51FF9E2C1487 /* MarshallTidesWatchWidgetBundle.swift */,
+			);
+			path = MarshallTidesWatchWidget;
+			sourceTree = "<group>";
+		};
+		759BCDAD4122151CD00AD40A /* MarshallTidesWidget */ = {
+			isa = PBXGroup;
+			children = (
+				D1487CC0931FCBFA7C8C03F6 /* Info.plist */,
+				3F96C970BFF38CA3616F3D3D /* MarshallTidesWidget.entitlements */,
+				F914784EF4C7F61D8A74AF95 /* MarshallTidesWidgetBundle.swift */,
+			);
+			path = MarshallTidesWidget;
+			sourceTree = "<group>";
+		};
+		92C733A12EBF3B127AB8FF7C /* MarshallTidesWatch */ = {
+			isa = PBXGroup;
+			children = (
+				DF9C98B67EAD4EE024F0E5B5 /* Assets.xcassets */,
+				F41829D75E6532485502E39D /* Info.plist */,
+				FCC3494EB90D66A019A7495E /* MarshallTidesWatch.entitlements */,
+				79C180090E3DEFAF145B4BD9 /* MarshallTidesWatchApp.swift */,
+				B143643F13E9DAFB810B4A1F /* WatchContentView.swift */,
+			);
+			path = MarshallTidesWatch;
+			sourceTree = "<group>";
+		};
+		ACB671D2D2226307149711B7 /* MarshallTides */ = {
+			isa = PBXGroup;
+			children = (
+				5531546E3FA6529B36DA2E4E /* Assets.xcassets */,
+				8F16CDA9213601F5CFDB3BD6 /* ContentView.swift */,
+				4EF642E0855C53910B135145 /* Info.plist */,
+				5F473170CCB86493B1522BFE /* MarshallTides.entitlements */,
+				F5BEA5FA3606622CB3D6ABEB /* MarshallTidesApp.swift */,
+			);
+			path = MarshallTides;
+			sourceTree = "<group>";
+		};
+		C56C017BB8C1579AA71B47A4 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				AE78FD818450138501006864 /* AstroTests.swift */,
+				5B7783E090134C08FFA6B759 /* TidesTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		DBA6734F6254897F6D7599F1 /* SharedWidget */ = {
+			isa = PBXGroup;
+			children = (
+				0027AFEC91FD5ED542AFE477 /* TideWidget.swift */,
+			);
+			path = SharedWidget;
+			sourceTree = "<group>";
+		};
+		F69DCAE78708329ACE98850D /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				62145813FE3B3D5F6C6F4303 /* Astro.swift */,
+				2ED27C47DD77DDFCF549B17B /* DataStore.swift */,
+				3BD842E7513B1843152EA047 /* Formatting.swift */,
+				49141858954BC5E9D3557F30 /* Station.swift */,
+				18F4484B7C856C5352B4CA04 /* TideChart.swift */,
+				F9EE54592F677263DE6D7FF5 /* TideModel.swift */,
+				9A502789CF0009DC958F73FC /* Tides.swift */,
+				5187F990EFB4CDA3B1082FE2 /* Weather.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		064F67D2F34582EE8BA26D81 /* MarshallTidesWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BA5C8246729F821B5887A144 /* Build configuration list for PBXNativeTarget "MarshallTidesWatch" */;
+			buildPhases = (
+				2F4996368606814550BA9C64 /* Sources */,
+				5FA5054102FFAC30E4E947EE /* Resources */,
+				5B438B9C4565BD38E08115CB /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DFE46E03A1A1AFC6A94E708F /* PBXTargetDependency */,
+			);
+			name = MarshallTidesWatch;
+			packageProductDependencies = (
+			);
+			productName = MarshallTidesWatch;
+			productReference = 8C5982B54AB338A650721631 /* MarshallTidesWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		16F7D145FE0571E063DAE61F /* MarshallTidesWatchWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E706B7BD53417A986F556EE3 /* Build configuration list for PBXNativeTarget "MarshallTidesWatchWidget" */;
+			buildPhases = (
+				58B694266470894E20A49283 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MarshallTidesWatchWidget;
+			packageProductDependencies = (
+			);
+			productName = MarshallTidesWatchWidget;
+			productReference = C70054DB7A06C20D20D4BE85 /* MarshallTidesWatchWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		535DFCB9BC1D49353E3940FA /* MarshallTidesWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 410BD0B73BAAB79CB732637F /* Build configuration list for PBXNativeTarget "MarshallTidesWidget" */;
+			buildPhases = (
+				C2DEF12A0080B87C2BA80A23 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MarshallTidesWidget;
+			packageProductDependencies = (
+			);
+			productName = MarshallTidesWidget;
+			productReference = 172EA01F27D9B81F7ED8E1CF /* MarshallTidesWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		A673092F86F8023869ADFA25 /* MarshallTides */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8F1A8578C58C76E447C7253D /* Build configuration list for PBXNativeTarget "MarshallTides" */;
+			buildPhases = (
+				4EABC54681D900B472A4DBE2 /* Sources */,
+				CBD2450F2EF0F68C724288B2 /* Resources */,
+				1AA4641463A81D1B6F04963C /* Embed Foundation Extensions */,
+				BCA81624D7E07DC1FC1E4E0D /* Embed Watch Content */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E783F87F89F6BE65BE7BA418 /* PBXTargetDependency */,
+				9A08349BAA956B5BD51A95F3 /* PBXTargetDependency */,
+			);
+			name = MarshallTides;
+			packageProductDependencies = (
+			);
+			productName = MarshallTides;
+			productReference = CBC82EC4F408A13C40FA86EF /* MarshallTides.app */;
+			productType = "com.apple.product-type.application";
+		};
+		FF599EE6ED4A2B025785C85F /* MarshallTidesTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EE353725A90247549AAF4030 /* Build configuration list for PBXNativeTarget "MarshallTidesTests" */;
+			buildPhases = (
+				984FA779BCF9CAD78AB7B683 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MarshallTidesTests;
+			packageProductDependencies = (
+			);
+			productName = MarshallTidesTests;
+			productReference = 5D41CE43FE55F93B6CB26578 /* MarshallTidesTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		9AFCB324C32EAD339E1DD855 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					064F67D2F34582EE8BA26D81 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					16F7D145FE0571E063DAE61F = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					535DFCB9BC1D49353E3940FA = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					A673092F86F8023869ADFA25 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					FF599EE6ED4A2B025785C85F = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 60BD3E134872BAF0F14EFA9E /* Build configuration list for PBXProject "MarshallTides" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 45A2A69B9663DB7F6B668BA7;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 32E2272CEAB3241BF8EEC948 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A673092F86F8023869ADFA25 /* MarshallTides */,
+				535DFCB9BC1D49353E3940FA /* MarshallTidesWidget */,
+				064F67D2F34582EE8BA26D81 /* MarshallTidesWatch */,
+				16F7D145FE0571E063DAE61F /* MarshallTidesWatchWidget */,
+				FF599EE6ED4A2B025785C85F /* MarshallTidesTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		5FA5054102FFAC30E4E947EE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5D89B45327214864351E4F7F /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CBD2450F2EF0F68C724288B2 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DFE71AFAB9FB11EC3B73FB9C /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2F4996368606814550BA9C64 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				99AB87B85E4147F6401AE6F3 /* Astro.swift in Sources */,
+				51314542CED7F3CC68AAA5AC /* DataStore.swift in Sources */,
+				8DCE50619EC276A68AF808F6 /* Formatting.swift in Sources */,
+				18BD6E725A579EF721087CA2 /* MarshallTidesWatchApp.swift in Sources */,
+				F7EA901F480094B659FBD2BC /* Station.swift in Sources */,
+				1997839B44EF33A69CC311CC /* TideChart.swift in Sources */,
+				17D6320793C748DF0F44C8C9 /* TideModel.swift in Sources */,
+				070A80107BC72F2E03471F01 /* Tides.swift in Sources */,
+				65272463512BFF9712FF7878 /* WatchContentView.swift in Sources */,
+				8FC476BB4BB335E370886FB8 /* Weather.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4EABC54681D900B472A4DBE2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6A731BAC4943DB664EE5DF92 /* Astro.swift in Sources */,
+				27C476371DBFD9E0FB7637C3 /* ContentView.swift in Sources */,
+				DDB0E058D7EE9D53E8556853 /* DataStore.swift in Sources */,
+				91B73708D2EF200C9836B125 /* Formatting.swift in Sources */,
+				8861AD83FDC3DC42F6413327 /* MarshallTidesApp.swift in Sources */,
+				ED51CE1D3DA263919408E26B /* Station.swift in Sources */,
+				19CD141BD2A32385EC08B23A /* TideChart.swift in Sources */,
+				2C4B1FA9F4611B94B251CC60 /* TideModel.swift in Sources */,
+				C2563A5E07B593E1BD5EEC71 /* Tides.swift in Sources */,
+				FD4387FE9747AD63B2ED6189 /* Weather.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		58B694266470894E20A49283 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0505B9160B75C40E53F7CB17 /* Astro.swift in Sources */,
+				854AEE7B44D50C920092846F /* DataStore.swift in Sources */,
+				808596F2D0068BDE9D4AD9A8 /* Formatting.swift in Sources */,
+				9A62A4CB7EAFA6A9A04D854C /* MarshallTidesWatchWidgetBundle.swift in Sources */,
+				149F8BBB72A5475301F9E64B /* Station.swift in Sources */,
+				7CBE8BAEDC32E2E03148CB2A /* TideChart.swift in Sources */,
+				DACBCF359CB22206FE0980BC /* TideModel.swift in Sources */,
+				4F6268F86A4272F22F08A02C /* TideWidget.swift in Sources */,
+				14DE92215E7415E64AE2DA43 /* Tides.swift in Sources */,
+				5BCB59EAE66F4828647EDC46 /* Weather.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		984FA779BCF9CAD78AB7B683 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				42ACE798F15708BC4CEE7AEA /* Astro.swift in Sources */,
+				FFD74051DD6B65E3604BC431 /* AstroTests.swift in Sources */,
+				73C42F74711BB44D6CDB99A6 /* DataStore.swift in Sources */,
+				A988B0255DB54644DA21D759 /* Formatting.swift in Sources */,
+				EAB5FE1F656A7F6683B7B4F3 /* Station.swift in Sources */,
+				F535D21BB88ED109537D3566 /* TideChart.swift in Sources */,
+				C67D900B29B3BECB598C5E56 /* TideModel.swift in Sources */,
+				020164817F4AAA7CD1E189CC /* Tides.swift in Sources */,
+				DD683D496F8DE1DB70A9EA78 /* TidesTests.swift in Sources */,
+				8F45845B7C052612567B9563 /* Weather.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C2DEF12A0080B87C2BA80A23 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3C083AF52A1DA6BC38B62CF8 /* Astro.swift in Sources */,
+				5ED317BBD3CDAC4CC964CAE1 /* DataStore.swift in Sources */,
+				8EDA57FB4AA333E99C3E62FC /* Formatting.swift in Sources */,
+				A9419243E767694DC1C16124 /* MarshallTidesWidgetBundle.swift in Sources */,
+				67E56685B85610E0851951C6 /* Station.swift in Sources */,
+				D1B986999B56254468616645 /* TideChart.swift in Sources */,
+				F43D974858824B6CCDD2F512 /* TideModel.swift in Sources */,
+				E90394BD25512D6188406D34 /* TideWidget.swift in Sources */,
+				6B3E33D0F367B01BDBB8E3E4 /* Tides.swift in Sources */,
+				3F86DF73FA2DCC4D99AE67CD /* Weather.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		9A08349BAA956B5BD51A95F3 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 064F67D2F34582EE8BA26D81 /* MarshallTidesWatch */;
+			targetProxy = FC7E461EF6AAB14A67BE5D01 /* PBXContainerItemProxy */;
+		};
+		DFE46E03A1A1AFC6A94E708F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 16F7D145FE0571E063DAE61F /* MarshallTidesWatchWidget */;
+			targetProxy = BECAE13CA47C7B103C67C775 /* PBXContainerItemProxy */;
+		};
+		E783F87F89F6BE65BE7BA418 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 535DFCB9BC1D49353E3940FA /* MarshallTidesWidget */;
+			targetProxy = 3BB45671862831550E518597 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		00D20466AF865445D2A4DD39 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = MarshallTidesWatch/MarshallTidesWatch.entitlements;
+				INFOPLIST_FILE = MarshallTidesWatch/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kentbeck.marshalltides.watchkitapp;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Debug;
+		};
+		28A69FAD99013C3C55FEB72A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = MarshallTides/MarshallTides.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = MarshallTides/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.kentbeck.marshalltides;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		3F9905208BF03D82A5D77817 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+		45B5E7B315F8D559D8116138 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = MarshallTidesWatchWidget/MarshallTidesWatchWidget.entitlements;
+				INFOPLIST_FILE = MarshallTidesWatchWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.kentbeck.marshalltides.watchkitapp.widget;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Release;
+		};
+		4DF1E19D4727088F74C0483D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = MarshallTidesWatch/MarshallTidesWatch.entitlements;
+				INFOPLIST_FILE = MarshallTidesWatch/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kentbeck.marshalltides.watchkitapp;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Release;
+		};
+		74698EB64AA7128412E38834 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = MarshallTidesWidget/MarshallTidesWidget.entitlements;
+				INFOPLIST_FILE = MarshallTidesWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.kentbeck.marshalltides.widget;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		78D84DAD79CF2F54F9192045 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = MarshallTidesWatchWidget/MarshallTidesWatchWidget.entitlements;
+				INFOPLIST_FILE = MarshallTidesWatchWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.kentbeck.marshalltides.watchkitapp.widget;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Debug;
+		};
+		918CEDB768CAAC91A049E309 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.kentbeck.marshalltides.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A7DF6452847B4A7948D6BE27 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = MarshallTidesWidget/MarshallTidesWidget.entitlements;
+				INFOPLIST_FILE = MarshallTidesWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.kentbeck.marshalltides.widget;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		B2B1B640F18DBF71123D1DB3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.kentbeck.marshalltides.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		CA6A7591CAA968B25F6BE78A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		F4D88302A40711232D6A8710 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = MarshallTides/MarshallTides.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = MarshallTides/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.kentbeck.marshalltides;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		410BD0B73BAAB79CB732637F /* Build configuration list for PBXNativeTarget "MarshallTidesWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				74698EB64AA7128412E38834 /* Debug */,
+				A7DF6452847B4A7948D6BE27 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		60BD3E134872BAF0F14EFA9E /* Build configuration list for PBXProject "MarshallTides" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CA6A7591CAA968B25F6BE78A /* Debug */,
+				3F9905208BF03D82A5D77817 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8F1A8578C58C76E447C7253D /* Build configuration list for PBXNativeTarget "MarshallTides" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				28A69FAD99013C3C55FEB72A /* Debug */,
+				F4D88302A40711232D6A8710 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		BA5C8246729F821B5887A144 /* Build configuration list for PBXNativeTarget "MarshallTidesWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				00D20466AF865445D2A4DD39 /* Debug */,
+				4DF1E19D4727088F74C0483D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E706B7BD53417A986F556EE3 /* Build configuration list for PBXNativeTarget "MarshallTidesWatchWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				78D84DAD79CF2F54F9192045 /* Debug */,
+				45B5E7B315F8D559D8116138 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		EE353725A90247549AAF4030 /* Build configuration list for PBXNativeTarget "MarshallTidesTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B2B1B640F18DBF71123D1DB3 /* Debug */,
+				918CEDB768CAAC91A049E309 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 9AFCB324C32EAD339E1DD855 /* Project object */;
+}

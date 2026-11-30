@@ -1,6 +1,6 @@
 // Turns raw tide, weather and astronomy into what the page and widgets show.
 
-import { sunTimes, moonTimes, moonIllumination, moonPhaseName } from './astro.js';
+import { sunTimes, moonTimes, moonIllumination, moonPhaseName, moonPosition } from './astro.js';
 import { curve, tideNow, STATION } from './tides.js';
 import { startOfDay, addDays, HOUR, MIN } from './time.js';
 
@@ -33,6 +33,20 @@ function nightBands(sun, start, end) {
   return bands.filter(b => b.to > b.from);
 }
 
+/** Above-horizon intervals, including rises/sets outside the visible window. */
+export function moonBands(events, start, end, initiallyUp = false) {
+  let rise = initiallyUp ? start : null;
+  const bands = [];
+  for (const ev of [...events].sort((a, b) => a.time - b.time)) {
+    if (ev.time <= start) { rise = ev.kind === 'moonrise' ? start : null; continue; }
+    if (ev.time > end) break;
+    if (ev.kind === 'moonrise') rise = ev.time;
+    else if (rise) { bands.push({ from: rise, to: ev.time }); rise = null; }
+  }
+  if (rise && rise < end) bands.push({ from: rise, to: end });
+  return bands.filter(b => b.to > b.from);
+}
+
 /** A chart window around `now`. */
 export function windowFor(model, pastHours, futureHours) {
   const start = new Date(+model.now - pastHours * HOUR);
@@ -45,6 +59,7 @@ export function windowFor(model, pastHours, futureHours) {
     sun: model.sky.sun.filter(inWin),
     moon: model.sky.moon.filter(inWin),
     nights: nightBands(model.sky.sun, start, end),
+    moonUp: moonBands(model.sky.moon, start, end, moonPosition(start, STATION.lat, STATION.lng).altitude > 0.133 * Math.PI / 180),
   };
 }
 

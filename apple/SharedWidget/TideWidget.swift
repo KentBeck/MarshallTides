@@ -47,7 +47,7 @@ struct TideWidget: Widget {
                 .containerBackground(.background, for: .widget)
         }
         .configurationDisplayName("Marshall Tides")
-        .description("Tide, sun, moon and wind at Marshall on Tomales Bay.")
+        .description("Tide height, air temperature and the next tide at Marshall on Tomales Bay.")
         .supportedFamilies(Self.families)
     }
 
@@ -111,9 +111,10 @@ private struct SkyLine: View {
     let symbol: String
     let text: String
     var color: Color = .secondary
+    var date: Date = .now
     var body: some View {
         HStack(spacing: 2) {
-            Image(systemName: symbol).foregroundStyle(color)
+            WeatherIcon(symbol: symbol, date: date, size: 12).foregroundStyle(color)
             Text(text)
         }
     }
@@ -121,29 +122,67 @@ private struct SkyLine: View {
 
 // MARK: - Home screen (iOS)
 
+private struct WidgetHeading: View {
+    let m: TideModel
+
+    var body: some View {
+        HStack {
+            Text(Station.shortName.uppercased())
+                .foregroundStyle(Palette.tide)
+            Spacer(minLength: 4)
+            if m.data.isSample {
+                Text("SAMPLE").foregroundStyle(.secondary)
+            } else if m.now.timeIntervalSince(m.data.fetchedAt) > DataStore.maxAge {
+                Text("CACHED").foregroundStyle(.secondary)
+            }
+        }
+        .font(.caption2.weight(.semibold))
+        .lineLimit(1)
+    }
+}
+
+private struct CurrentConditions: View {
+    let m: TideModel
+    var size: CGFloat = 32
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 8) {
+            VStack(alignment: .leading, spacing: 0) {
+                BigHeight(tide: m.tide, size: size)
+                TrendLabel(tide: m.tide)
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Tide \(Fmt.feet(m.tide.height)) feet, \(m.tide.rising ? "rising" : "falling")")
+            Spacer(minLength: 0)
+            VStack(alignment: .trailing, spacing: 0) {
+                Text(Fmt.degrees(m.weather.temp))
+                    .font(.system(size: size, weight: .semibold, design: .rounded))
+                    .monospacedDigit()
+                Text("Air · °F").font(.caption2).foregroundStyle(.secondary)
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Air temperature \(Int(m.weather.temp.rounded())) degrees Fahrenheit")
+        }
+        .lineLimit(1)
+        .minimumScaleFactor(0.8)
+    }
+}
+
 struct SmallView: View {
     let m: TideModel
     var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            HStack {
-                Text(Station.shortName.uppercased()).font(.caption2.weight(.semibold)).foregroundStyle(Palette.tide)
-                Spacer()
-                TrendLabel(tide: m.tide)
-            }
-            BigHeight(tide: m.tide)
-            if let n = m.tide.next {
-                Text(Fmt.nextTide(n)).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
-            }
-            Spacer(minLength: 0)
+        VStack(alignment: .leading, spacing: 4) {
+            WidgetHeading(m: m)
+            CurrentConditions(m: m)
             TideChart(window: m.window(past: 3 * 3600, future: 21 * 3600), extremes: m.extremes, style: .widgetSmall)
-                .frame(height: 40)
-            HStack(spacing: 6) {
-                SkyLine(symbol: "sunrise.fill", text: Fmt.timeShort(m.sun.sunrise), color: Palette.sun)
-                SkyLine(symbol: "sunset.fill", text: Fmt.timeShort(m.sun.sunset), color: Palette.sun)
-                Spacer(minLength: 0)
-                Text("\(Fmt.degrees(m.weather.temp)) \(Weather.compass(m.weather.direction))\(Fmt.mph(m.weather.wind))")
+                .frame(maxHeight: .infinity)
+                .accessibilityLabel("Tide curve for the next 21 hours")
+            if let n = m.tide.next {
+                Text(Fmt.nextTide(n, short: true))
+                    .font(.caption2).foregroundStyle(.secondary)
+                    .lineLimit(1).minimumScaleFactor(0.8)
+                    .accessibilityLabel("Next tide: \(Fmt.nextTide(n))")
             }
-            .font(.system(size: 10)).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.8)
         }
     }
 }
@@ -152,37 +191,26 @@ struct SmallView: View {
 struct MediumView: View {
     let m: TideModel
     var body: some View {
-        HStack(spacing: 12) {
-            VStack(alignment: .leading, spacing: 2) {
-                HStack {
-                    Text(Station.shortName.uppercased()).font(.caption2.weight(.semibold)).foregroundStyle(Palette.tide)
-                    Spacer()
-                    TrendLabel(tide: m.tide)
-                }
-                BigHeight(tide: m.tide)
-                if let n = m.tide.next {
-                    Text(Fmt.nextTide(n)).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
-                }
-                Spacer(minLength: 0)
-                Grid(alignment: .leading, horizontalSpacing: 4, verticalSpacing: 3) {
-                    GridRow {
-                        SkyLine(symbol: "sunrise.fill", text: Fmt.timeShort(m.sun.sunrise), color: Palette.sun)
-                        SkyLine(symbol: "sunset.fill", text: Fmt.timeShort(m.sun.sunset), color: Palette.sun)
+        VStack(alignment: .leading, spacing: 6) {
+            WidgetHeading(m: m)
+            HStack(spacing: 14) {
+                VStack(alignment: .leading, spacing: 6) {
+                    CurrentConditions(m: m, size: 34)
+                    Spacer(minLength: 0)
+                    if let n = m.tide.next {
+                        Text(Fmt.nextTide(n, short: true))
+                            .font(.caption2).foregroundStyle(.secondary)
+                            .accessibilityLabel("Next tide: \(Fmt.nextTide(n))")
                     }
-                    GridRow {
-                        SkyLine(symbol: "moonrise.fill", text: m.moon.rise.map(Fmt.timeShort) ?? "—", color: Palette.moon)
-                        SkyLine(symbol: "moonset.fill", text: m.moon.set.map(Fmt.timeShort) ?? "—", color: Palette.moon)
-                    }
-                    GridRow {
-                        SkyLine(symbol: Weather.describe(code: m.weather.code, isDay: m.weather.isDay).symbol, text: Fmt.degrees(m.weather.temp))
-                        SkyLine(symbol: "wind", text: "\(Weather.compass(m.weather.direction)) \(Fmt.mph(m.weather.wind))")
-                    }
+                    SkyLine(symbol: "wind", text: "\(Weather.compass(m.weather.direction)) \(Fmt.mph(m.weather.wind)) mph")
+                        .font(.caption2).foregroundStyle(.secondary)
                 }
-                .font(.system(size: 11)).lineLimit(1)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                TideChart(window: m.window(past: 4 * 3600, future: 20 * 3600), extremes: m.extremes, style: .widgetMedium)
+                    .frame(maxWidth: .infinity)
+                    .accessibilityLabel("Tide curve for the next 20 hours, with high and low tide heights in feet")
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            TideChart(window: m.window(past: 4 * 3600, future: 20 * 3600), extremes: m.extremes, style: .widgetMedium)
-                .frame(width: 176)
+            .lineLimit(1).minimumScaleFactor(0.8)
         }
     }
 }
@@ -196,7 +224,7 @@ struct LargeView: View {
                 Text(Station.shortName.uppercased()).font(.caption2.weight(.semibold)).foregroundStyle(Palette.tide)
                 Spacer()
                 SkyLine(symbol: cond.symbol,
-                        text: "\(Fmt.degrees(m.weather.temp)) \(cond.label) · \(Weather.compass(m.weather.direction)) \(Fmt.mph(m.weather.wind)), gusts \(Fmt.mph(m.weather.gust))")
+                        text: "\(Fmt.degrees(m.weather.temp)) \(cond.label) · \(Weather.compass(m.weather.direction)) \(Fmt.mph(m.weather.wind)), gusts \(Fmt.mph(m.weather.gust))", date: m.now)
                     .font(.caption2).foregroundStyle(.secondary).lineLimit(1)
             }
             HStack(alignment: .bottom) {
@@ -218,7 +246,7 @@ struct LargeView: View {
                 ForEach(Array(m.hourly.enumerated().filter { $0.offset % 3 == 0 }.prefix(8)), id: \.offset) { _, h in
                     VStack(spacing: 2) {
                         Text(Fmt.hourShort(h.time)).font(.system(size: 10)).foregroundStyle(.secondary)
-                        Image(systemName: Weather.describe(code: h.code, isDay: h.isDay).symbol).font(.system(size: 13)).foregroundStyle(.secondary)
+                        WeatherIcon(symbol: Weather.describe(code: h.code, isDay: h.isDay).symbol, date: h.time, size: 13).font(.system(size: 13)).foregroundStyle(.secondary)
                         Text(Fmt.degrees(h.temp)).font(.system(size: 11, weight: .semibold))
                         HStack(spacing: 2) {
                             Image(systemName: "location.north.fill").font(.system(size: 7))
@@ -231,15 +259,14 @@ struct LargeView: View {
                 }
             }
             HStack {
-                SkyLine(symbol: "sunrise.fill", text: Fmt.timeShort(m.sun.sunrise), color: Palette.sun)
-                SkyLine(symbol: "sunset.fill", text: Fmt.timeShort(m.sun.sunset), color: Palette.sun)
+                Text("Sun \(Fmt.timeShort(m.sun.sunrise))–\(Fmt.timeShort(m.sun.sunset))")
                 Spacer()
                 HStack(spacing: 3) { MoonPhaseView(phase: m.moonIllumination.phase, size: 12); Text(m.moonName) }
                 Spacer()
-                SkyLine(symbol: "moonrise.fill", text: m.moon.rise.map(Fmt.timeShort) ?? "—", color: Palette.moon)
-                SkyLine(symbol: "moonset.fill", text: m.moon.set.map(Fmt.timeShort) ?? "—", color: Palette.moon)
+                HStack(spacing: 2) { MoonPhaseView(phase: m.moonIllumination.phase, size: 12); Text(m.moon.rise.map(Fmt.timeShort) ?? "—") }
+                HStack(spacing: 2) { Text(m.moon.set.map(Fmt.timeShort) ?? "—") }
             }
-            .font(.system(size: 11)).lineLimit(1)
+            .font(.system(size: 10)).lineLimit(1).minimumScaleFactor(0.8)
         }
     }
 }
@@ -251,9 +278,9 @@ struct InlineView: View {
     let m: TideModel
     var body: some View {
         Label {
-            Text("\(Fmt.feet(m.tide.height)) ft · \(m.tide.next.map { Fmt.nextTide($0, short: true) } ?? "")")
+            Text("\(m.tide.rising ? "↑" : "↓") \(Fmt.feet(m.tide.height)) ft · \(m.tide.next.map { Fmt.nextTide($0, short: true) } ?? "")")
         } icon: {
-            Image(systemName: m.tide.rising ? "arrow.up" : "arrow.down")
+            Image(systemName: m.moonSymbol)
         }
     }
 }
@@ -275,8 +302,7 @@ struct RectangularView: View {
                 .widgetAccentable()
                 .frame(maxWidth: .infinity)
             HStack(spacing: 3) {
-                Image(systemName: "sunrise.fill"); Text(Fmt.timeShort(m.sun.sunrise))
-                Image(systemName: "sunset.fill"); Text(Fmt.timeShort(m.sun.sunset))
+                MoonPhaseView(phase: m.moonIllumination.phase, size: 10, lit: .primary)
                 Text("· \(Fmt.degrees(m.weather.temp)) \(Weather.compass(m.weather.direction))\(Fmt.mph(m.weather.wind))")
             }
             .font(.system(size: 10)).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.8)
@@ -295,6 +321,7 @@ struct CircularView: View {
             Text("ft")
         } currentValueLabel: {
             VStack(spacing: -2) {
+                MoonPhaseView(phase: m.moonIllumination.phase, size: 10, lit: .primary)
                 Text(Fmt.feet(m.tide.height)).font(.system(size: 15, weight: .bold, design: .rounded))
                 Text(m.tide.rising ? "▲" : "▼").font(.system(size: 7))
             }
@@ -309,6 +336,7 @@ struct CornerView: View {
     let m: TideModel
     var body: some View {
         HStack(spacing: 1) {
+            MoonPhaseView(phase: m.moonIllumination.phase, size: 14, lit: .primary)
             Text(Fmt.feet(m.tide.height)).font(.title3.weight(.semibold).monospacedDigit())
             Image(systemName: m.tide.rising ? "arrow.up" : "arrow.down").font(.caption2.weight(.bold))
         }
@@ -319,5 +347,19 @@ struct CornerView: View {
             }
         }
     }
+}
+#endif
+
+#if os(iOS)
+#Preview("Small", as: .systemSmall) {
+    TideWidget()
+} timeline: {
+    TideEntry(date: .now, data: Sample.data(now: .now))
+}
+
+#Preview("Medium", as: .systemMedium) {
+    TideWidget()
+} timeline: {
+    TideEntry(date: .now, data: Sample.data(now: .now))
 }
 #endif

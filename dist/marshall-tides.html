@@ -273,6 +273,26 @@ code { font-family: var(--font-mono); font-size: 0.9em; background: var(--line-2
 @media (prefers-reduced-motion: no-preference) {
   .c-hover-dot, .c-cross { transition: none; }
 }
+
+/* Moon-up rail: endpoints are phase discs, connecting strokes mean above horizon. */
+.c-moon-up { stroke: var(--moon); stroke-width: 2; stroke-linecap: round; }
+.w-lock .moon-lit, .w-watch .moon-lit { fill: currentColor; }
+.w-lock .c-moon-up, .w-watch .c-moon-up { stroke: currentColor; }
+
+.w-list > .moon-times { display: flex; gap: 3px; white-space: nowrap; align-items: center; }
+.moon-times .moon { flex: none; }
+
+.w-list > .sun-times { display: flex; white-space: nowrap; }
+.w-list-row > .moon-times { gap: 2px; font-size: 10px; }
+.w-list-row > .sun-times { font-size: 10px; }
+
+/* Watch day/night contrast matches the native Watch charts. */
+.c-daylight { fill: none; }
+.w-watch .chart .c-daylight { fill: rgba(255,255,255,0.22); }
+.w-watch .chart .c-night { fill: rgba(0,0,0,0.92); }
+
+.c-night-edge { display: none; }
+.w-watch .chart .c-night-edge { display: inline; stroke: rgba(255,255,255,0.3); stroke-width: 1; }
 </style>
 </head>
 <body>
@@ -280,10 +300,6 @@ code { font-family: var(--font-mono); font-size: 0.9em; background: var(--line-2
   <defs>
     <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12l7 7 7-7"/></symbol>
-    <symbol id="i-sunrise" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6 16.5a6 6 0 0 1 12 0"/><path d="M12 2.5v5"/><path d="M9.5 5 12 2.5 14.5 5"/><path d="M4.2 10.2l1.6 1.6"/><path d="M19.8 10.2l-1.6 1.6"/></symbol>
-    <symbol id="i-sunset" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6 16.5a6 6 0 0 1 12 0"/><path d="M12 2.5v5"/><path d="M9.5 5 12 7.5 14.5 5"/><path d="M4.2 10.2l1.6 1.6"/><path d="M19.8 10.2l-1.6 1.6"/></symbol>
-    <symbol id="i-moonrise" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M20.5 11.5A6.5 6.5 0 1 1 13.45 4.45 5 5 0 0 0 20.5 11.5z"/><path d="M6 15V7"/><path d="M3.5 9.5 6 7l2.5 2.5"/></symbol>
-    <symbol id="i-moonset" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M20.5 11.5A6.5 6.5 0 1 1 13.45 4.45 5 5 0 0 0 20.5 11.5z"/><path d="M6 7v8"/><path d="M3.5 12.5 6 15l2.5-2.5"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
     <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19a4.5 4.5 0 0 0 .4-9A6 6 0 0 0 6.3 8.5 4 4 0 0 0 7 19h10.5z"/></symbol>
@@ -321,7 +337,7 @@ code { font-family: var(--font-mono); font-size: 0.9em; background: var(--line-2
   <section class="sect">
     <div class="sect-h">
       <h2>Tide, sun and moon</h2>
-      <p class="sect-sub">Six hours back, thirty ahead · feet above mean lower low water · night shaded</p>
+      <p class="sect-sub">Six hours back, thirty ahead · feet above mean lower low water · night shaded · moon line = above horizon</p>
     </div>
     <div class="chart-wrap" id="chart"></div>
   </section>
@@ -834,7 +850,7 @@ return { SAMPLE };
 __modules['model'] = (() => {
 // Turns raw tide, weather and astronomy into what the page and widgets show.
 
-const { sunTimes, moonTimes, moonIllumination, moonPhaseName } = __modules['astro'];
+const { sunTimes, moonTimes, moonIllumination, moonPhaseName, moonPosition } = __modules['astro'];
 const { curve, tideNow, STATION } = __modules['tides'];
 const { startOfDay, addDays, HOUR, MIN } = __modules['time'];
 
@@ -867,6 +883,20 @@ function nightBands(sun, start, end) {
   return bands.filter(b => b.to > b.from);
 }
 
+/** Above-horizon intervals, including rises/sets outside the visible window. */
+function moonBands(events, start, end, initiallyUp = false) {
+  let rise = initiallyUp ? start : null;
+  const bands = [];
+  for (const ev of [...events].sort((a, b) => a.time - b.time)) {
+    if (ev.time <= start) { rise = ev.kind === 'moonrise' ? start : null; continue; }
+    if (ev.time > end) break;
+    if (ev.kind === 'moonrise') rise = ev.time;
+    else if (rise) { bands.push({ from: rise, to: ev.time }); rise = null; }
+  }
+  if (rise && rise < end) bands.push({ from: rise, to: end });
+  return bands.filter(b => b.to > b.from);
+}
+
 /** A chart window around `now`. */
 function windowFor(model, pastHours, futureHours) {
   const start = new Date(+model.now - pastHours * HOUR);
@@ -879,6 +909,7 @@ function windowFor(model, pastHours, futureHours) {
     sun: model.sky.sun.filter(inWin),
     moon: model.sky.moon.filter(inWin),
     nights: nightBands(model.sky.sun, start, end),
+    moonUp: moonBands(model.sky.moon, start, end, moonPosition(start, STATION.lat, STATION.lng).altitude > 0.133 * Math.PI / 180),
   };
 }
 
@@ -909,21 +940,22 @@ function buildModel({ now, extremes, weather, source = 'live', sources = {} }) {
   };
 }
 
-return { windowFor, buildModel };
+return { moonBands, windowFor, buildModel };
 })();
 
 __modules['chart'] = (() => {
 // The tide curve. One scale, thin marks, night shading from the sun events,
-// a sun/moon rail along the top, and a crosshair on hover.
+// a moon visibility rail along the top, and a crosshair on hover.
 
 const { fmtHour, fmtHourShort, fmtTime, fmtTimeShort, fmtWeekday, fmtDay, startOfDay, localParts, HOUR } = __modules['time'];
+const { moonIllumination } = __modules['astro'];
 const { heightAt } = __modules['tides'];
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const fmtFt = h => (Math.round(h * 10) / 10).toFixed(1);
 
 /**
- * opts: width, height, compact (widget scale), rail (sun/moon row), axes,
+ * opts: width, height, compact (widget scale), rail (moon-up row), axes,
  *       labels (hi/lo labels), hover, extremes (full list for hover lookups)
  */
 function renderTideChart(container, win, opts = {}) {
@@ -934,7 +966,7 @@ function renderTideChart(container, win, opts = {}) {
 
   const m = compact
     ? { top: rail ? 16 : 6, right: 6, bottom: axes ? 14 : 6, left: axes ? 18 : 6 }
-    : { top: rail ? 52 : 16, right: 16, bottom: axes ? 30 : 12, left: axes ? 40 : 12 };
+    : { top: rail ? 32 : 16, right: 16, bottom: axes ? 30 : 12, left: axes ? 40 : 12 };
   const pw = width - m.left - m.right, ph = height - m.top - m.bottom;
 
   const heights = win.curve.map(p => p.height);
@@ -945,10 +977,15 @@ function renderTideChart(container, win, opts = {}) {
   const y = h => m.top + (yMax - h) / (yMax - yMin) * ph;
   const bottom = m.top + ph;
 
-  const out = [];
+  const out = [`<rect class="c-daylight" x="${m.left}" y="${m.top}" width="${pw}" height="${ph}"/>`];
   // night
   for (const b of win.nights) {
     out.push(`<rect class="c-night" x="${x(b.from).toFixed(1)}" y="${m.top}" width="${(x(b.to) - x(b.from)).toFixed(1)}" height="${ph}"/>`);
+  }
+  for (const band of win.nights) {
+    for (const edge of [band.from, band.to]) {
+      if (edge > win.start && edge < win.end) out.push(`<line class="c-night-edge" x1="${x(edge)}" x2="${x(edge)}" y1="${m.top}" y2="${bottom}"/>`);
+    }
   }
   // grid + y labels
   const step = yMax - yMin > 7 ? 2 : 1;
@@ -1011,18 +1048,17 @@ function renderTideChart(container, win, opts = {}) {
     out.push(`<text class="c-now-lab" x="${(xn + (right ? 10 : -10)).toFixed(1)}" y="${(yn + 4).toFixed(1)}" text-anchor="${right ? 'start' : 'end'}">${fmtFt(hn)} ft now</text>`);
   }
 
-  // sun / moon rail
+  // A continuous line marks time above the horizon; phase discs mark events.
   if (rail) {
-    const glyph = compact ? 10 : 14;
-    const row = (events, yTop, cls) => {
-      for (const ev of events) {
-        const xx = x(ev.time);
-        out.push(`<use class="c-rail ${cls}" href="#i-${ev.kind}" x="${(xx - glyph / 2).toFixed(1)}" y="${yTop}" width="${glyph}" height="${glyph}"/>`);
-        if (!compact) out.push(`<text class="c-rail-t" x="${xx.toFixed(1)}" y="${yTop + glyph + 11}" text-anchor="middle">${esc(fmtTimeShort(ev.time))}</text>`);
-      }
-    };
-    if (compact) { row(win.sun, 2, 'c-sun'); row(win.moon, 2, 'c-moon'); }
-    else { row(win.sun, 0, 'c-sun'); row(win.moon, 26, 'c-moon'); }
+    const glyph = compact ? 10 : 16, yTop = 1, yy = yTop + glyph / 2;
+    for (const band of win.moonUp) {
+      out.push(`<line class="c-moon-up" x1="${x(band.from)}" x2="${x(band.to)}" y1="${yy}" y2="${yy}"><title>Moon above horizon: ${esc(fmtTime(band.from))} – ${esc(fmtTime(band.to))}</title></line>`);
+    }
+    for (const ev of win.moon) {
+      const xx = x(ev.time);
+      out.push(`<g transform="translate(${xx - glyph / 2},${yTop})"><title>${ev.kind === 'moonrise' ? 'Moonrise' : 'Moonset'} ${esc(fmtTime(ev.time))}</title>${moonSvg(moonIllumination(ev.time).phase, glyph)}</g>`);
+      if (!compact) out.push(`<text class="c-rail-t" x="${xx}" y="${yTop + glyph + 11}" text-anchor="middle">${esc(fmtTimeShort(ev.time))}</text>`);
+    }
   }
 
   container.innerHTML = `<svg class="chart${compact ? ' chart-compact' : ''}" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="Tide height over time">${out.join('')}<g class="c-hover" hidden><line class="c-cross" y1="${m.top}" y2="${bottom}"/><circle class="c-hover-dot" r="4"/></g></svg>`;
@@ -1058,24 +1094,6 @@ function wireHover(container, win, s) {
   svg.addEventListener('pointerleave', leave);
 }
 
-return { renderTideChart };
-})();
-
-__modules['widgets'] = (() => {
-// Widget mockups at true point sizes, rendered from the same model as the
-// page. iPhone home screen (small, medium, large), lock screen, and Apple
-// Watch complications. System font on purpose: this is how SF will set it.
-
-const { renderTideChart } = __modules['chart'];
-const { windowFor } = __modules['model'];
-const { fmtTime, fmtTimeShort, fmtDuration, fmtHourShort } = __modules['time'];
-const { compass, describeCode } = __modules['weather'];
-
-const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const ft = h => (Math.round(h * 10) / 10).toFixed(1);
-const deg = t => `${Math.round(t)}°`;
-const icon = (id, cls = '') => `<svg class="ic ${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
-
 function moonSvg(phase, size = 24, cls = '') {
   const r = size / 2 - 1, cx = size / 2, cy = size / 2;
   const k = Math.cos(2 * Math.PI * phase), rx = Math.max(0.01, Math.abs(k) * r);
@@ -1088,6 +1106,31 @@ function moonSvg(phase, size = 24, cls = '') {
   const d = `M${cx} ${cy - r}A${r} ${r} 0 0 ${limbSweep} ${cx} ${cy + r}A${rx} ${r} 0 0 ${termSweep} ${cx} ${cy - r}Z`;
   return `<svg class="moon ${cls}" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle class="moon-dark" cx="${cx}" cy="${cy}" r="${r}"/><path class="moon-lit" d="${d}"/></svg>`;
 }
+
+
+/** Weather retains its condition; a nighttime moon uses the date's actual phase. */
+function weatherIcon(id, date, cls = '') {
+  return id === 'moon' ? moonSvg(moonIllumination(date).phase, 24, cls)
+    : `<svg class="ic ${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+}
+
+return { renderTideChart, moonSvg, weatherIcon };
+})();
+
+__modules['widgets'] = (() => {
+// Widget mockups at true point sizes, rendered from the same model as the
+// page. iPhone home screen (small, medium, large), lock screen, and Apple
+// Watch complications. System font on purpose: this is how SF will set it.
+
+const { renderTideChart, moonSvg, weatherIcon } = __modules['chart'];
+const { windowFor } = __modules['model'];
+const { fmtTime, fmtTimeShort, fmtDuration, fmtHourShort } = __modules['time'];
+const { compass, describeCode } = __modules['weather'];
+
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const ft = h => (Math.round(h * 10) / 10).toFixed(1);
+const deg = t => `${Math.round(t)}°`;
+const icon = (id, cls = '') => `<svg class="ic ${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
 
 function trendWord(tide) { return tide.rising ? 'rising' : 'falling'; }
 function nextLine(tide) {
@@ -1117,8 +1160,7 @@ function renderWidgets(root, model) {
           <div class="w-next">${esc(nextLine(t))}</div>
           <div class="w-chart" data-chart="small"></div>
           <div class="w-foot">
-            <span>${icon('sunrise')}${esc(fmtTimeShort(s.sunrise))}</span>
-            <span>${icon('sunset')}${esc(fmtTimeShort(s.sunset))}</span>
+            <span>Sun ${esc(fmtTimeShort(s.sunrise))}–${esc(fmtTimeShort(s.sunset))}</span>
             <span>${deg(w.temp)} ${esc(windShort(w))}</span>
           </div>
         </div>
@@ -1132,9 +1174,9 @@ function renderWidgets(root, model) {
             <div class="w-big">${ft(t.height)}<span class="w-unit">ft</span></div>
             <div class="w-next">${esc(nextLine(t))}</div>
             <div class="w-list">
-              <div>${icon('sunrise')}<span>${esc(fmtTimeShort(s.sunrise))}</span>${icon('sunset')}<span>${esc(fmtTimeShort(s.sunset))}</span></div>
-              <div>${icon('moonrise')}<span>${mo.rise ? esc(fmtTimeShort(mo.rise)) : '—'}</span>${icon('moonset')}<span>${mo.set ? esc(fmtTimeShort(mo.set)) : '—'}</span></div>
-              <div>${icon(cond.icon)}<span>${deg(w.temp)}</span>${icon('wind')}<span>${esc(windShort(w))}</span></div>
+              <div class="sun-times">Sun ${esc(fmtTimeShort(s.sunrise))}–${esc(fmtTimeShort(s.sunset))}</div>
+              <div class="moon-times">${moonSvg(mo.phase, 14)}<span>${mo.rise ? esc(fmtTimeShort(mo.rise)) : '—'}</span>–<span>${mo.set ? esc(fmtTimeShort(mo.set)) : '—'}</span></div>
+              <div>${weatherIcon(cond.icon, model.now)}<span>${deg(w.temp)}</span>${icon('wind')}<span>${esc(windShort(w))}</span></div>
             </div>
           </div>
           <div class="w-chart w-chart-side" data-chart="medium"></div>
@@ -1148,7 +1190,7 @@ function renderWidgets(root, model) {
         <div class="w w-large">
           <div class="w-head">
             <span class="w-place">Marshall</span>
-            <span class="w-wx">${icon(cond.icon)}${deg(w.temp)} ${esc(cond.label)} · ${esc(windShort(w))}, gusts ${Math.round(w.gust)}</span>
+            <span class="w-wx">${weatherIcon(cond.icon, model.now)}${deg(w.temp)} ${esc(cond.label)} · ${esc(windShort(w))}, gusts ${Math.round(w.gust)}</span>
           </div>
           <div class="w-large-top">
             <div class="w-big">${ft(t.height)}<span class="w-unit">ft</span><span class="w-trend">${up}${trendWord(t)}</span></div>
@@ -1156,12 +1198,12 @@ function renderWidgets(root, model) {
           </div>
           <div class="w-chart" data-chart="large"></div>
           <div class="w-hours">${model.weather.hourly.filter((_, i) => i % 3 === 0).slice(0, 8).map(h => `
-            <div class="w-hour"><span class="w-hour-t">${esc(fmtHourShort(h.time))}</span>${icon(describeCode(h.code, h.isDay).icon)}<span class="w-hour-v">${deg(h.temp)}</span><span class="w-hour-w">${icon('wind-arrow', 'ic-arrow')}<i style="--rot:${(h.dir + 180) % 360}deg"></i>${Math.round(h.wind)}</span></div>`).join('')}
+            <div class="w-hour"><span class="w-hour-t">${esc(fmtHourShort(h.time))}</span>${weatherIcon(describeCode(h.code, h.isDay).icon, h.time)}<span class="w-hour-v">${deg(h.temp)}</span><span class="w-hour-w">${icon('wind-arrow', 'ic-arrow')}<i style="--rot:${(h.dir + 180) % 360}deg"></i>${Math.round(h.wind)}</span></div>`).join('')}
           </div>
           <div class="w-list w-list-row">
-            <div>${icon('sunrise')}<span>${esc(fmtTimeShort(s.sunrise))}</span>${icon('sunset')}<span>${esc(fmtTimeShort(s.sunset))}</span></div>
+            <div class="sun-times">Sun ${esc(fmtTimeShort(s.sunrise))}–${esc(fmtTimeShort(s.sunset))}</div>
             <div>${moonSvg(mo.phase, 14)}<span>${esc(mo.name)}</span></div>
-            <div>${icon('moonrise')}<span>${mo.rise ? esc(fmtTimeShort(mo.rise)) : '—'}</span>${icon('moonset')}<span>${mo.set ? esc(fmtTimeShort(mo.set)) : '—'}</span></div>
+            <div class="moon-times">${moonSvg(mo.phase, 14)}<span>${mo.rise ? esc(fmtTimeShort(mo.rise)) : '—'}</span>–<span>${mo.set ? esc(fmtTimeShort(mo.set)) : '—'}</span></div>
           </div>
         </div>
         <figcaption>Large · 364×382</figcaption>
@@ -1173,7 +1215,7 @@ function renderWidgets(root, model) {
     <h3 class="wgroup-t">Lock screen</h3>
     <div class="wrow">
       <figure class="wfig">
-        <div class="w w-lock w-inline">${up}${ft(t.height)} ft · ${esc(nextShort(t))}</div>
+        <div class="w w-lock w-inline">${moonSvg(mo.phase, 14)}${up}${ft(t.height)} ft · ${esc(nextShort(t))}</div>
         <figcaption>Inline (above the clock)</figcaption>
       </figure>
       <figure class="wfig">
@@ -1197,7 +1239,7 @@ function renderWidgets(root, model) {
         <div class="w w-watch w-watch-rect">
           <div class="w-rect-l"><b>${ft(t.height)} ft</b> ${up}<span class="w-rect-next">${esc(nextShort(t))}</span></div>
           <div class="w-chart" data-chart="watch"></div>
-          <div class="w-rect-foot">${icon('sunrise')}${esc(fmtTimeShort(s.sunrise))} ${icon('sunset')}${esc(fmtTimeShort(s.sunset))} · ${deg(w.temp)} ${esc(windShort(w))}</div>
+          <div class="w-rect-foot">${moonSvg(mo.phase, 12)} ${deg(w.temp)} ${esc(windShort(w))}</div>
         </div>
         <figcaption>Rectangular · 184×84</figcaption>
       </figure>
@@ -1207,7 +1249,7 @@ function renderWidgets(root, model) {
       </figure>
       <figure class="wfig">
         <div class="w w-watch w-watch-corner">
-          <span class="w-corner-v">${ft(t.height)}${up}</span>
+          <span class="w-corner-v">${moonSvg(mo.phase, 14)}${ft(t.height)}${up}</span>
           <span class="w-corner-l">${esc(t.next ? `${t.next.type === 'H' ? 'H' : 'L'} ${fmtTimeShort(t.next.time)}` : '')}</span>
         </div>
         <figcaption>Corner</figcaption>
@@ -1221,11 +1263,11 @@ function renderWidgets(root, model) {
     rect: windowFor(model, 2, 22), watch: windowFor(model, 2, 22),
   };
   const specs = {
-    small: { width: 146, height: 44, compact: true, rail: false, axes: false, labels: false, hover: false },
+    small: { width: 146, height: 44, compact: true, rail: true, axes: false, labels: false, hover: false },
     medium: { width: 178, height: 146, compact: true, rail: true, axes: true, labels: true, hover: false },
     large: { width: 332, height: 150, compact: true, rail: true, axes: true, labels: true, hover: false },
-    rect: { width: 150, height: 36, compact: true, rail: false, axes: false, labels: false, hover: false },
-    watch: { width: 170, height: 34, compact: true, rail: false, axes: false, labels: false, hover: false },
+    rect: { width: 150, height: 36, compact: true, rail: true, axes: false, labels: false, hover: false },
+    watch: { width: 170, height: 34, compact: true, rail: true, axes: false, labels: false, hover: false },
   };
   for (const el of root.querySelectorAll('[data-chart]')) {
     const k = el.dataset.chart;
@@ -1243,20 +1285,21 @@ function gauge(model, size) {
   return `<svg class="gauge" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-label="Tide ${ft(t.height)} feet, ${trendWord(t)}">
     <circle class="gauge-track" cx="${cx}" cy="${cy}" r="${r}"/>
     <circle class="gauge-fill" cx="${cx}" cy="${cy}" r="${r}" stroke-dasharray="${(c * 0.75 * f).toFixed(1)} ${c.toFixed(1)}" transform="rotate(135 ${cx} ${cy})"/>
+    <g transform="translate(${cx - 6}, 5)">${moonSvg(model.moon.phase, 12)}</g>
     <text class="gauge-v" x="${cx}" y="${cy + 3}" text-anchor="middle">${ft(t.height)}</text>
     <text class="gauge-l" x="${cx}" y="${cy + 13}" text-anchor="middle">${t.rising ? '▲' : '▼'} ${t.next ? esc(fmtTimeShort(t.next.time)) : ''}</text>
   </svg>`;
 }
 
-return { moonSvg, renderWidgets };
+return { renderWidgets };
 })();
 
 __modules['app'] = (() => {
 const { STATION, fetchExtremes, parsePredictions } = __modules['tides'];
 const { fetchForecast, parseForecast, describeCode, compass } = __modules['weather'];
 const { buildModel, windowFor } = __modules['model'];
-const { renderTideChart } = __modules['chart'];
-const { renderWidgets, moonSvg } = __modules['widgets'];
+const { renderTideChart, moonSvg, weatherIcon } = __modules['chart'];
+const { renderWidgets } = __modules['widgets'];
 const { SAMPLE } = __modules['sample-data'];
 const { fmtTime, fmtTimeShort, fmtLongDate, fmtDuration, fmtHourShort, fmtWeekday, DAY, MIN } = __modules['time'];
 
@@ -1343,7 +1386,7 @@ function renderNow(m) {
 
   const isDay = m.now > s.sunrise && m.now < s.sunset;
   $('#sun').innerHTML = `
-    <div class="r-big r-big-time">${icon(isDay ? 'sunset' : 'sunrise', 'ic-sun')}${esc(fmtTime(isDay ? s.sunset : s.next?.time || s.sunrise))}</div>
+    <div class="r-big r-big-time">${esc(fmtTime(isDay ? s.sunset : s.next?.time || s.sunrise))}</div>
     <div class="r-line"><b>${isDay ? 'Sunset' : 'Sunrise'}</b> <span class="r-dim">in ${fmtDuration((isDay ? s.sunset : s.next?.time || s.sunrise) - m.now)}</span></div>
     <div class="r-line r-dim">Rise ${esc(fmtTime(s.sunrise))} · Set ${esc(fmtTime(s.sunset))} · ${fmtDuration(s.daylight)} of daylight</div>`;
 
@@ -1354,7 +1397,7 @@ function renderNow(m) {
 
   const today = m.weather.daily[0];
   $('#weather').innerHTML = `
-    <div class="r-big r-big-time">${icon(cond.icon, 'ic-wx')}${deg(w.temp)}</div>
+    <div class="r-big r-big-time">${weatherIcon(cond.icon, m.now, 'ic-wx')}${deg(w.temp)}</div>
     <div class="r-line"><b>${esc(cond.label)}</b> · wind ${esc(compass(w.dir))} ${Math.round(w.wind)} mph, gusts ${Math.round(w.gust)}</div>
     <div class="r-line r-dim">${today ? `High ${deg(today.hi)} · Low ${deg(today.lo)}` : ''} · feels like ${deg(w.feels)}</div>`;
 }
@@ -1367,14 +1410,14 @@ function renderHourly(m) {
     const level = (h.temp - lo) / (hi - lo || 1);
     return `<div class="hr" title="${esc(c.label)}">
       <span class="hr-t">${esc(fmtHourShort(h.time))}</span>
-      ${icon(c.icon, 'hr-ic')}
+      ${weatherIcon(c.icon, h.time, 'hr-ic')}
       <span class="hr-temp" style="--lvl:${level.toFixed(2)}"><i></i>${deg(h.temp)}</span>
       <span class="hr-wind"><i class="arrow" style="--rot:${(h.dir + 180) % 360}deg">${icon('wind-arrow')}</i>${Math.round(h.wind)}</span>
     </div>`;
   }).join('');
   $('#daily').innerHTML = m.weather.daily.map((d, i) => {
     const c = describeCode(d.code, true);
-    return `<div class="day"><span class="day-n">${i === 0 ? 'Today' : esc(fmtWeekday(d.time))}</span>${icon(c.icon)}<span class="day-c">${esc(c.label)}</span><span class="day-t">${deg(d.hi)} <span class="r-dim">/ ${deg(d.lo)}</span></span><span class="day-w">wind to ${Math.round(d.windMax)} mph</span></div>`;
+    return `<div class="day"><span class="day-n">${i === 0 ? 'Today' : esc(fmtWeekday(d.time))}</span>${weatherIcon(c.icon, d.time)}<span class="day-c">${esc(c.label)}</span><span class="day-t">${deg(d.hi)} <span class="r-dim">/ ${deg(d.lo)}</span></span><span class="day-w">wind to ${Math.round(d.windMax)} mph</span></div>`;
   }).join('');
 }
 

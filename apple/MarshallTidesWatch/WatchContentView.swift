@@ -63,17 +63,23 @@ struct WatchContentView: View {
     private func skyPage(_ m: TideModel) -> some View {
         let cond = Weather.describe(code: m.weather.code, isDay: m.weather.isDay)
         return List {
-            row("sunrise.fill", Palette.sun, "Sunrise", Fmt.time(m.sun.sunrise))
-            row("sunset.fill", Palette.sun, "Sunset", Fmt.time(m.sun.sunset))
-            row("moonrise.fill", Palette.moon, "Moonrise", m.moon.rise.map(Fmt.time) ?? "—")
-            row("moonset.fill", Palette.moon, "Moonset", m.moon.set.map(Fmt.time) ?? "—")
+            LabeledContent("Sunrise", value: Fmt.time(m.sun.sunrise))
+            LabeledContent("Sunset", value: Fmt.time(m.sun.sunset))
+            HStack {
+                MoonPhaseView(phase: m.moonIllumination.phase, size: 16)
+                LabeledContent("Moonrise", value: m.moon.rise.map(Fmt.time) ?? "—")
+            }
+            HStack {
+                MoonPhaseView(phase: m.moonIllumination.phase, size: 16)
+                LabeledContent("Moonset", value: m.moon.set.map(Fmt.time) ?? "—")
+            }
             HStack {
                 MoonPhaseView(phase: m.moonIllumination.phase, size: 16)
                 Text(m.moonName)
                 Spacer()
                 Text("\(Int((m.moonIllumination.fraction * 100).rounded()))%").foregroundStyle(.secondary)
             }
-            row(cond.symbol, .secondary, cond.label, Fmt.degrees(m.weather.temp))
+            HStack { WeatherIcon(symbol: cond.symbol, date: m.now); LabeledContent(cond.label, value: Fmt.degrees(m.weather.temp)) }
             row("wind", .secondary, "Wind \(Weather.compass(m.weather.direction))", "\(Fmt.mph(m.weather.wind)) mph")
             if let today = m.daily.first {
                 row("thermometer.medium", .secondary, "High / Low", "\(Fmt.degrees(today.high)) / \(Fmt.degrees(today.low))")

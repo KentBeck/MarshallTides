@@ -262,3 +262,23 @@ code { font-family: var(--font-mono); font-size: 0.9em; background: var(--line-2
 @media (prefers-reduced-motion: no-preference) {
   .c-hover-dot, .c-cross { transition: none; }
 }
+
+/* Moon-up rail: endpoints are phase discs, connecting strokes mean above horizon. */
+.c-moon-up { stroke: var(--moon); stroke-width: 2; stroke-linecap: round; }
+.w-lock .moon-lit, .w-watch .moon-lit { fill: currentColor; }
+.w-lock .c-moon-up, .w-watch .c-moon-up { stroke: currentColor; }
+
+.w-list > .moon-times { display: flex; gap: 3px; white-space: nowrap; align-items: center; }
+.moon-times .moon { flex: none; }
+
+.w-list > .sun-times { display: flex; white-space: nowrap; }
+.w-list-row > .moon-times { gap: 2px; font-size: 10px; }
+.w-list-row > .sun-times { font-size: 10px; }
+
+/* Watch day/night contrast matches the native Watch charts. */
+.c-daylight { fill: none; }
+.w-watch .chart .c-daylight { fill: rgba(255,255,255,0.22); }
+.w-watch .chart .c-night { fill: rgba(0,0,0,0.92); }
+
+.c-night-edge { display: none; }
+.w-watch .chart .c-night-edge { display: inline; stroke: rgba(255,255,255,0.3); stroke-width: 1; }

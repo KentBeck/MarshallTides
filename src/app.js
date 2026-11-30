@@ -1,8 +1,8 @@
 import { STATION, fetchExtremes, parsePredictions } from './tides.js';
 import { fetchForecast, parseForecast, describeCode, compass } from './weather.js';
 import { buildModel, windowFor } from './model.js';
-import { renderTideChart } from './chart.js';
-import { renderWidgets, moonSvg } from './widgets.js';
+import { renderTideChart, moonSvg, weatherIcon } from './chart.js';
+import { renderWidgets } from './widgets.js';
 import { SAMPLE } from './sample-data.js';
 import { fmtTime, fmtTimeShort, fmtLongDate, fmtDuration, fmtHourShort, fmtWeekday, DAY, MIN } from './time.js';
 
@@ -89,7 +89,7 @@ function renderNow(m) {
 
   const isDay = m.now > s.sunrise && m.now < s.sunset;
   $('#sun').innerHTML = `
-    <div class="r-big r-big-time">${icon(isDay ? 'sunset' : 'sunrise', 'ic-sun')}${esc(fmtTime(isDay ? s.sunset : s.next?.time || s.sunrise))}</div>
+    <div class="r-big r-big-time">${esc(fmtTime(isDay ? s.sunset : s.next?.time || s.sunrise))}</div>
     <div class="r-line"><b>${isDay ? 'Sunset' : 'Sunrise'}</b> <span class="r-dim">in ${fmtDuration((isDay ? s.sunset : s.next?.time || s.sunrise) - m.now)}</span></div>
     <div class="r-line r-dim">Rise ${esc(fmtTime(s.sunrise))} · Set ${esc(fmtTime(s.sunset))} · ${fmtDuration(s.daylight)} of daylight</div>`;
 
@@ -100,7 +100,7 @@ function renderNow(m) {
 
   const today = m.weather.daily[0];
   $('#weather').innerHTML = `
-    <div class="r-big r-big-time">${icon(cond.icon, 'ic-wx')}${deg(w.temp)}</div>
+    <div class="r-big r-big-time">${weatherIcon(cond.icon, m.now, 'ic-wx')}${deg(w.temp)}</div>
     <div class="r-line"><b>${esc(cond.label)}</b> · wind ${esc(compass(w.dir))} ${Math.round(w.wind)} mph, gusts ${Math.round(w.gust)}</div>
     <div class="r-line r-dim">${today ? `High ${deg(today.hi)} · Low ${deg(today.lo)}` : ''} · feels like ${deg(w.feels)}</div>`;
 }
@@ -113,14 +113,14 @@ function renderHourly(m) {
     const level = (h.temp - lo) / (hi - lo || 1);
     return `<div class="hr" title="${esc(c.label)}">
       <span class="hr-t">${esc(fmtHourShort(h.time))}</span>
-      ${icon(c.icon, 'hr-ic')}
+      ${weatherIcon(c.icon, h.time, 'hr-ic')}
       <span class="hr-temp" style="--lvl:${level.toFixed(2)}"><i></i>${deg(h.temp)}</span>
       <span class="hr-wind"><i class="arrow" style="--rot:${(h.dir + 180) % 360}deg">${icon('wind-arrow')}</i>${Math.round(h.wind)}</span>
     </div>`;
   }).join('');
   $('#daily').innerHTML = m.weather.daily.map((d, i) => {
     const c = describeCode(d.code, true);
-    return `<div class="day"><span class="day-n">${i === 0 ? 'Today' : esc(fmtWeekday(d.time))}</span>${icon(c.icon)}<span class="day-c">${esc(c.label)}</span><span class="day-t">${deg(d.hi)} <span class="r-dim">/ ${deg(d.lo)}</span></span><span class="day-w">wind to ${Math.round(d.windMax)} mph</span></div>`;
+    return `<div class="day"><span class="day-n">${i === 0 ? 'Today' : esc(fmtWeekday(d.time))}</span>${weatherIcon(c.icon, d.time)}<span class="day-c">${esc(c.label)}</span><span class="day-t">${deg(d.hi)} <span class="r-dim">/ ${deg(d.lo)}</span></span><span class="day-w">wind to ${Math.round(d.windMax)} mph</span></div>`;
   }).join('');
 }
 

@@ -8,9 +8,8 @@ modules in `../src`.
 
 ## Build
 
-The Xcode project is generated from `project.yml` with
-[XcodeGen](https://github.com/yonaskolb/XcodeGen), so no `.xcodeproj`
-is checked in:
+The checked-in Xcode project is generated from `project.yml` with
+[XcodeGen](https://github.com/yonaskolb/XcodeGen). To regenerate it:
 
 ```
 brew install xcodegen
@@ -36,6 +35,23 @@ Tests (`Tests/`) run against the shared core: Product → Test, or
 This code was written without Xcode at hand, so expect the first build to
 surface a few compiler complaints to tidy. The logic is tested in
 JavaScript form on the web page and the Swift tests mirror those checks.
+
+## iPhone widget
+
+The small and medium home-screen widgets put tide height (feet) and air
+temperature (°F) first, followed by the next high or low tide and a tide
+curve. The medium widget also shows wind speed and direction. Times use
+Marshall's Pacific time zone, matching the website.
+
+Open `SharedWidget/TideWidget.swift` in Xcode's canvas to use the Small and
+Medium widget previews. These use labeled sample data and need no network.
+For a device check, run the iPhone app, then add **Marshall Tides** from the
+Home Screen widget gallery. Check both sizes in light and dark appearance.
+`SAMPLE` means the network failed and no cached data was available; `CACHED`
+means the last successful fetch is more than an hour old.
+
+The iPhone widget extension builds with Xcode 26.3 for the iOS Simulator.
+Visual checks on a simulator or physical iPhone are still needed.
 
 ## Refresh cadence
 

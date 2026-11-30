@@ -6,7 +6,7 @@
 import { MIN, yyyymmddUTC } from './time.js';
 
 export const STATION = {
-  id: '9415625',
+  id: '9415339',
   name: 'Marshall, Tomales Bay',
   lat: 38.1616,
   lng: -122.8886,
